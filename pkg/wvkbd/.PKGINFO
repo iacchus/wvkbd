@@ -6,7 +6,7 @@ xdata = pkgtype=pkg
 pkgver = 0.21-1
 pkgdesc = On-screen keyboard for wlroots
 url = https://git.sr.ht/~proycon/wvkbd
-builddate = 1796726500
+builddate = 1796727286
 packager = Unknown Packager
 size = 722310
 arch = x86_64

@@ -576,7 +576,7 @@ static struct key keys_complete[] = {
   {"PgD", "PgD", 1.0, Code, KEY_PAGEDOWN, .scheme = 1},
   {"", "", 0.0, EndRow},
 
-  /* Linha 4: CpL(1.5) + ASDFGHJKL(9.0) + ç(1.0) + '(1.0) + Enter(1.5) + Pad(1.0) + ↑(1.0) = 16.0 */
+/* Linha 4: CpL(1.5) + ASDFGHJKL(9.0) + ç(1.0) + '(1.0) + Enter(1.5) + ↑(1.0) + Pad(1.0) = 16.0 */
   {"CpL", "CpL", 1.5, Mod, CapsLock, .scheme = 1},
   {"a", "A", 1.0, Code, KEY_A, &layouts[ComposeA]},
   {"s", "S", 1.0, Code, KEY_S, &layouts[ComposeS]},
@@ -589,10 +589,28 @@ static struct key keys_complete[] = {
   {"l", "L", 1.0, Code, KEY_L, &layouts[ComposeL]},
   {"ç", "Ç", 1.0, Copy, 0x00E7, 0, 0x00C7},
   {"'", "\"", 1.0, Code, KEY_APOSTROPHE, &layouts[ComposeBracket]},
-  {"🔨", "🔨", 1.5, Code, KEY_ENTER, .scheme = 1},
-  {"👆🏻", "👆🏻", 1.0, Code, KEY_UP, .scheme = 1},
+  {"Enter", "Enter", 1.5, Code, KEY_ENTER, .scheme = 1},
+  {"↑", "↑", 1.0, Code, KEY_UP, .scheme = 1},
   {"", "", 1.0, Pad},
   {"", "", 0.0, EndRow},
+
+  // [> Linha 4: CpL(1.5) + ASDFGHJKL(9.0) + ç(1.0) + '(1.0) + Enter(1.5) + Pad(1.0) + ↑(1.0) = 16.0 <]
+  // {"CpL", "CpL", 1.5, Mod, CapsLock, .scheme = 1},
+  // {"a", "A", 1.0, Code, KEY_A, &layouts[ComposeA]},
+  // {"s", "S", 1.0, Code, KEY_S, &layouts[ComposeS]},
+  // {"d", "D", 1.0, Code, KEY_D, &layouts[ComposeD]},
+  // {"f", "F", 1.0, Code, KEY_F, &layouts[ComposeF]},
+  // {"g", "G", 1.0, Code, KEY_G, &layouts[ComposeG]},
+  // {"h", "H", 1.0, Code, KEY_H, &layouts[ComposeH]},
+  // {"j", "J", 1.0, Code, KEY_J, &layouts[ComposeJ]},
+  // {"k", "K", 1.0, Code, KEY_K, &layouts[ComposeK]},
+  // {"l", "L", 1.0, Code, KEY_L, &layouts[ComposeL]},
+  // {"ç", "Ç", 1.0, Copy, 0x00E7, 0, 0x00C7},
+  // {"'", "\"", 1.0, Code, KEY_APOSTROPHE, &layouts[ComposeBracket]},
+  // {"🔨", "🔨", 1.5, Code, KEY_ENTER, .scheme = 1},
+  // {"👆🏻", "👆🏻", 1.0, Code, KEY_UP, .scheme = 1},
+  // {"", "", 1.0, Pad},
+  // {"", "", 0.0, EndRow},
 
   /* Linha 5: Shift(1.8) + ZXCVBNM(7.0) + , . / ;(4.0) + Pad(0.2) + ←(1.0) + ↓(1.0) + →(1.0) = 16.0 */
   {"⇧", "⇫", 1.8, Mod, Shift, .scheme = 1},

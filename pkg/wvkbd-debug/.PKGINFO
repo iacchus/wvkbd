@@ -6,9 +6,9 @@ xdata = pkgtype=debug
 pkgver = 0.21-1
 pkgdesc = Detached debugging symbols for wvkbd
 url = https://git.sr.ht/~proycon/wvkbd
-builddate = 1796726500
+builddate = 1796727286
 packager = Unknown Packager
-size = 1396187
+size = 1397112
 arch = x86_64
 license = GPL3
 makedepend = fontconfig
