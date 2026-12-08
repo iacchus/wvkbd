@@ -553,8 +553,8 @@ static struct key keys_complete[] = {
   {"-", "_", 1.0, Code, KEY_MINUS, &layouts[ComposeMath]},
   {"=", "+", 1.0, Code, KEY_EQUAL, &layouts[ComposeMath]},
   {"⌫", "⌫", 2.0, Code, KEY_BACKSPACE, .scheme = 1},
-  {"Hom", "Hom", 1.0, Code, KEY_HOME, .scheme = 1},
-  {"PgU", "PgU", 1.0, Code, KEY_PAGEUP, .scheme = 1},
+  {"Home", "Home", 1.0, Code, KEY_HOME, .scheme = 1},
+  {"PgUp", "PgUp", 1.0, Code, KEY_PAGEUP, .scheme = 1},
   {"", "", 0.0, EndRow},
 
   /* Linha 3: Tab(1.3) + QWERTYUIOP(10.0) + [(1.0) + ](1.0) + \(0.7) + End(1.0) + PgD(1.0) = 16.0 */
@@ -573,11 +573,11 @@ static struct key keys_complete[] = {
   {"]", "}", 1.0, Code, KEY_RIGHTBRACE},
   {"\\", "|", 0.7, Code, KEY_BACKSLASH},
   {"End", "End", 1.0, Code, KEY_END, .scheme = 1},
-  {"PgD", "PgD", 1.0, Code, KEY_PAGEDOWN, .scheme = 1},
+  {"PgDn", "PgDn", 1.0, Code, KEY_PAGEDOWN, .scheme = 1},
   {"", "", 0.0, EndRow},
 
 /* Linha 4: CpL(1.5) + ASDFGHJKL(9.0) + ç(1.0) + '(1.0) + Enter(1.5) + ↑(1.0) + Pad(1.0) = 16.0 */
-  {"CpLck", "CpLck", 1.5, Mod, CapsLock, .scheme = 1},
+  {"CpsLock", "CpsLock", 1.5, Mod, CapsLock, .scheme = 1},
   {"a", "A", 1.0, Code, KEY_A, &layouts[ComposeA]},
   {"s", "S", 1.0, Code, KEY_S, &layouts[ComposeS]},
   {"d", "D", 1.0, Code, KEY_D, &layouts[ComposeD]},
@@ -616,7 +616,7 @@ static struct key keys_complete[] = {
   /* Linha 6: 1.0 + 1.0 + 1.1 + 1.1 + 1.1 + Espaço(7.6) + 1.1 + 1.0 = 16.0 */
   {"⌨️", "⌨️", 1.0, NextLayer, .scheme = 1},
   {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
-  {"Ctr", "Ctr", 1.1, Mod, Ctrl, .scheme = 1},
+  {"Ctrl", "Ctrl", 1.1, Mod, Ctrl, .scheme = 1},
   {"🐧", "🐧", 1.1, Mod, Super, .scheme = 1},
   {"Alt", "Alt", 1.1, Mod, Alt, .scheme = 1},
   {"", "Tab", 7.6, Code, KEY_SPACE},
