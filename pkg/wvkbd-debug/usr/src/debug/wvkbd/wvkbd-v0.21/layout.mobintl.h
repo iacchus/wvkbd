@@ -631,19 +631,31 @@ static struct key keys_complete[] = {
   {"👉", "👉", 1.0, Code, KEY_RIGHT, .scheme = 1},
   {"", "", 0.0, EndRow},
 
-  /* Linha 6: 1.0 + 1.0 + 1.1*3 + Espaço(7.6) + 1.1 + 1.0 = 16.0 */
-  {"⌨️", "⌨️", 1.0, NextLayer, .scheme = 1},
+  /* Linha 6: 1.0 + 1.0 + 1.1 + 1.1 + 1.1 + Espaço(7.6) + 1.1 + 1.0 = 16.0 */
+  {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1},
   {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
   {"Ctr", "Ctr", 1.1, Mod, Ctrl, .scheme = 1},
-  {"🐧", "🐧", 2.1, Mod, Super, .scheme = 1},
+  {"Sup", "Sup", 1.1, Mod, Super, .scheme = 1},
   {"Alt", "Alt", 1.1, Mod, Alt, .scheme = 1},
   {"", "Tab", 7.6, Code, KEY_SPACE},
   {"AltGr", "L3/AGr", 1.1, Mod, AltGr, .scheme = 1},
   {"Menu", "Menu", 1.0, Code, KEY_MENU, .scheme = 1},
-  {"", "", 0.0, EndRow},
 
   /* end of layout */
   {"", "", 0.0, Last},
+  // [> Linha 6: 1.0 + 1.0 + 1.1*3 + Espaço(7.6) + 1.1 + 1.0 = 16.0 <]
+  // {"⌨️", "⌨️", 1.0, NextLayer, .scheme = 1},
+  // {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
+  // {"Ctr", "Ctr", 1.1, Mod, Ctrl, .scheme = 1},
+  // {"🐧", "🐧", 2.1, Mod, Super, .scheme = 1},
+  // {"Alt", "Alt", 1.1, Mod, Alt, .scheme = 1},
+  // {"", "Tab", 7.6, Code, KEY_SPACE},
+  // {"AltGr", "L3/AGr", 1.1, Mod, AltGr, .scheme = 1},
+  // {"Menu", "Menu", 1.0, Code, KEY_MENU, .scheme = 1},
+  // {"", "", 0.0, EndRow},
+  //
+  // [> end of layout <]
+  // {"", "", 0.0, Last},
 };
 
 
