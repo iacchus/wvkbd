@@ -534,7 +534,7 @@ static struct key keys_complete[] = {
   {"F10", "F10", 1.0, Code, KEY_F10, .scheme = 1},
   {"F11", "F11", 1.0, Code, KEY_F11, .scheme = 1},
   {"F12", "F12", 1.0, Code, KEY_F12, .scheme = 1},
-  {"🏡", "PrSc", 1.0, Code, KEY_SYSRQ, .scheme = 1},
+  {"🖼️", "PrSc", 1.0, Code, KEY_SYSRQ, .scheme = 1},
   {"📥", "Ins", 1.0, Code, KEY_INSERT, .scheme = 1},
   {"✂️", "Del", 1.0, Code, KEY_DELETE, .scheme = 1},
   {"", "", 0.0, EndRow},
