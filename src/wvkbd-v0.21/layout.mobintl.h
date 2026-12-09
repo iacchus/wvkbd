@@ -521,7 +521,7 @@ static struct layout layouts[NumLayouts] = {
 
 static struct key keys_complete[] = {
   /* Linha 1: Esc(1.0) + F1..F12(12.0) + Prt(1.0) + Ins(1.0) + Del(1.0) = 16.0 */
-  {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1},
+  {"🚪", "🚪", 1.0, Code, KEY_ESC, .scheme = 1},
   {"F1", "F1", 1.0, Code, KEY_F1, .scheme = 1},
   {"F2", "F2", 1.0, Code, KEY_F2, .scheme = 1},
   {"F3", "F3", 1.0, Code, KEY_F3, .scheme = 1},
@@ -534,9 +534,9 @@ static struct key keys_complete[] = {
   {"F10", "F10", 1.0, Code, KEY_F10, .scheme = 1},
   {"F11", "F11", 1.0, Code, KEY_F11, .scheme = 1},
   {"F12", "F12", 1.0, Code, KEY_F12, .scheme = 1},
-  {"Prt", "Prt", 1.0, Code, KEY_SYSRQ, .scheme = 1},
-  {"Ins", "Ins", 1.0, Code, KEY_INSERT, .scheme = 1},
-  {"Del", "Del", 1.0, Code, KEY_DELETE, .scheme = 1},
+  {"🏡", "PrSc", 1.0, Code, KEY_SYSRQ, .scheme = 1},
+  {"📥", "Ins", 1.0, Code, KEY_INSERT, .scheme = 1},
+  {"✂️", "Del", 1.0, Code, KEY_DELETE, .scheme = 1},
   {"", "", 0.0, EndRow},
 
   /* Linha 2: 1..0(10.0) + -(1.0) + =(1.0) + Backspace(2.0) + Hom(1.0) + PgU(1.0) = 16.0 */
@@ -552,13 +552,31 @@ static struct key keys_complete[] = {
   {"0", ")", 1.0, Code, KEY_0, &layouts[ComposeBracket]},
   {"-", "_", 1.0, Code, KEY_MINUS, &layouts[ComposeMath]},
   {"=", "+", 1.0, Code, KEY_EQUAL, &layouts[ComposeMath]},
-  {"⌫", "⌫", 2.0, Code, KEY_BACKSPACE, .scheme = 1},
-  {"Home", "Home", 1.0, Code, KEY_HOME, .scheme = 1},
-  {"PgUp", "PgUp", 1.0, Code, KEY_PAGEUP, .scheme = 1},
+  {"💥", "⌫", 2.0, Code, KEY_BACKSPACE, .scheme = 1},
+  {"🏡", "Home", 1.0, Code, KEY_HOME, .scheme = 1},
+  {"🪁", "PgUp", 1.0, Code, KEY_PAGEUP, .scheme = 1},
   {"", "", 0.0, EndRow},
 
+  // [> Linha 3: Tab(1.3) + QWERTYUIOP(10.0) + [(1.0) + ](1.0) + \(0.7) + End(1.0) + PgD(1.0) = 16.0 <]
+  // {"", "", 1.3, Code, KEY_TAB, .scheme = 1},
+  // {"q", "Q", 1.0, Code, KEY_Q, &layouts[Emoji]},
+  // {"w", "W", 1.0, Code, KEY_W, &layouts[ComposeW]},
+  // {"e", "E", 1.0, Code, KEY_E, &layouts[ComposeE]},
+  // {"r", "R", 1.0, Code, KEY_R, &layouts[ComposeR]},
+  // {"t", "T", 1.0, Code, KEY_T, &layouts[ComposeT]},
+  // {"y", "Y", 1.0, Code, KEY_Y, &layouts[ComposeY]},
+  // {"u", "U", 1.0, Code, KEY_U, &layouts[ComposeU]},
+  // {"i", "I", 1.0, Code, KEY_I, &layouts[ComposeI]},
+  // {"o", "O", 1.0, Code, KEY_O, &layouts[ComposeO]},
+  // {"p", "P", 1.0, Code, KEY_P, &layouts[ComposeP]},
+  // {"[", "{", 1.0, Code, KEY_LEFTBRACE},
+  // {"]", "}", 1.0, Code, KEY_RIGHTBRACE},
+  // {"\\", "|", 0.7, Code, KEY_BACKSLASH},
+  // {"End", "End", 1.0, Code, KEY_END, .scheme = 1},
+  // {"PgDn", "PgDn", 1.0, Code, KEY_PAGEDOWN, .scheme = 1},
+  // {"", "", 0.0, EndRow},
   /* Linha 3: Tab(1.3) + QWERTYUIOP(10.0) + [(1.0) + ](1.0) + \(0.7) + End(1.0) + PgD(1.0) = 16.0 */
-  {"Tab", "Tab", 1.3, Code, KEY_TAB, .scheme = 1},
+  {"🦘", "🦘", 1.3, Code, KEY_TAB, .scheme = 1},
   {"q", "Q", 1.0, Code, KEY_Q, &layouts[Emoji]},
   {"w", "W", 1.0, Code, KEY_W, &layouts[ComposeW]},
   {"e", "E", 1.0, Code, KEY_E, &layouts[ComposeE]},
@@ -572,12 +590,12 @@ static struct key keys_complete[] = {
   {"[", "{", 1.0, Code, KEY_LEFTBRACE},
   {"]", "}", 1.0, Code, KEY_RIGHTBRACE},
   {"\\", "|", 0.7, Code, KEY_BACKSLASH},
-  {"End", "End", 1.0, Code, KEY_END, .scheme = 1},
-  {"PgDn", "PgDn", 1.0, Code, KEY_PAGEDOWN, .scheme = 1},
+  {"🏁", "End", 1.0, Code, KEY_END, .scheme = 1},
+  {"⚓", "PgDn", 1.0, Code, KEY_PAGEDOWN, .scheme = 1},
   {"", "", 0.0, EndRow},
 
 /* Linha 4: CpL(1.5) + ASDFGHJKL(9.0) + ç(1.0) + '(1.0) + Enter(1.5) + ↑(1.0) + Pad(1.0) = 16.0 */
-  {"CpsLock", "CpsLock", 1.5, Mod, CapsLock, .scheme = 1},
+  {"📢", "📢", 1.5, Mod, CapsLock, .scheme = 1},
   {"a", "A", 1.0, Code, KEY_A, &layouts[ComposeA]},
   {"s", "S", 1.0, Code, KEY_S, &layouts[ComposeS]},
   {"d", "D", 1.0, Code, KEY_D, &layouts[ComposeD]},
@@ -595,7 +613,7 @@ static struct key keys_complete[] = {
   {"", "", 0.0, EndRow},
 
   /* Linha 5: Shift(1.8) + ZXCVBNM(7.0) + , . / ;(4.0) + Pad(0.2) + ←(1.0) + ↓(1.0) + →(1.0) = 16.0 */
-  {"⇧", "⇫", 1.8, Mod, Shift, .scheme = 1},
+  {"🚀", "🚀", 1.8, Mod, Shift, .scheme = 1},
   {"z", "Z", 1.0, Code, KEY_Z, &layouts[ComposeZ]},
   {"x", "X", 1.0, Code, KEY_X, &layouts[ComposeX]},
   {"c", "C", 1.0, Code, KEY_C, &layouts[ComposeC]},
@@ -614,14 +632,14 @@ static struct key keys_complete[] = {
   {"", "", 0.0, EndRow},
 
   /* Linha 6: 1.0 + 1.0 + 1.1 + 1.1 + 1.1 + Espaço(7.6) + 1.1 + 1.0 = 16.0 */
-  {"⌨️", "⌨️", 1.0, NextLayer, .scheme = 1},
-  {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
-  {"Ctrl", "Ctrl", 1.1, Mod, Ctrl, .scheme = 1},
+  {"👾", "⌨️", 1.0, NextLayer, .scheme = 1},
+  {"🪄", "Cmp", 1.0, Compose, .scheme = 1},
+  {"🕹️", "Ctrl", 1.1, Mod, Ctrl, .scheme = 1},
   {"🐧", "🐧", 1.1, Mod, Super, .scheme = 1},
-  {"Alt", "Alt", 1.1, Mod, Alt, .scheme = 1},
+  {"🌀", "Alt", 1.1, Mod, Alt, .scheme = 1},
   {"", "Tab", 7.6, Code, KEY_SPACE},
-  {"AltGr", "AltGr", 1.1, Mod, AltGr, .scheme = 1},
-  {"Menu", "Menu", 1.0, Code, KEY_MENU, .scheme = 1},
+  {"🔮", "AltGr", 1.1, Mod, AltGr, .scheme = 1},
+  {"📜", "Menu", 1.0, Code, KEY_MENU, .scheme = 1},
 
   /* end of layout */
   {"", "", 0.0, Last},
