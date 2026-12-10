@@ -12,23 +12,27 @@
 
 /* layout declarations */
 enum layout_id {
-	Full = 0,
-	FullWide,
-  Complete,
-	Special,
-	SpecialPad,
-	Simple,
-	Dialer,
-	Cyrillic,
-	Arabic,
-	Persian,
+	/* Full = 0, */
+	/* FullWide, */
+  Complete = 0,
+	/* Special, */
+	/* SpecialPad, */
+	/* Simple, */
+	/* Dialer, */
+  Cyrillic,
+	/* Arabic, */
+	/* Persian, */
 	Greek,
-	Georgian,
-	Hebrew,
-	Emoji,
-	Nav,
-	Landscape,
-	LandscapeSpecial,
+	/* Georgian, */
+	/* Hebrew, */
+  Emoji,
+  EmojiFaces,
+  EmojiHands,
+  EmojiArtTech,
+  EmojiNatureFood,
+	/* Nav, */
+	/* Landscape, */
+	/* LandscapeSpecial, */
 	ComposeA,
 	ComposeE,
 	ComposeY,
@@ -71,9 +75,13 @@ enum layout_id {
 	NumLayouts,
 };
 
-static struct key keys_complete[], keys_full[], keys_full_wide[], keys_special[], keys_specialpad[], keys_simple[],
-  keys_cyrillic[], keys_arabic[], keys_persian[], keys_georgian[], keys_greek[], keys_hebrew[],
-  keys_emoji[], keys_nav[], keys_landscape[], keys_landscape_special[], keys_compose_a[],
+static struct key keys_complete[], keys_emoji_faces[], keys_emoji_hands[],
+  keys_emoji_art_tech[], keys_emoji_nature_food[], /* keys_full[], */
+  /* keys_full_wide[], keys_special[], keys_specialpad[], keys_simple[], */
+  keys_cyrillic[], /* keys_arabic[], keys_persian[], keys_georgian[], */
+  keys_greek[], /* keys_hebrew[], */
+  keys_emoji[], /* keys_nav[], <] keys_landscape[], [> keys_landscape_special[], */
+  keys_compose_a[],
   keys_compose_e[], keys_compose_y[], keys_compose_u[], keys_compose_i[],
   keys_compose_o[], keys_compose_w[], keys_compose_r[], keys_compose_t[],
   keys_compose_p[], keys_compose_s[], keys_compose_d[], keys_compose_f[],
@@ -84,28 +92,32 @@ static struct key keys_complete[], keys_full[], keys_full_wide[], keys_special[]
   keys_compose_cyr_i[], keys_compose_cyr_j[], keys_compose_cyr_e[],
   keys_compose_cyr_u[], keys_compose_cyr_l[], keys_compose_cyr_n[],
   keys_compose_cyr_tse[], keys_compose_cyr_che[], keys_compose_cyr_g[],
-  keys_compose_cyr_k[], keys_dialer[], keys_index[];
+  keys_compose_cyr_k[], /* keys_dialer[], */ keys_index[];
 
 static struct layout layouts[NumLayouts] = {
   [Complete] = {keys_complete, "latin", "complete", true}, // second parameter is the keymap name
-  [Full] = {keys_full, "latin", "full", true}, // second parameter is the keymap name
+  [EmojiFaces] = {keys_emoji_faces, "latin", "emojifaces", false},
+  [EmojiHands] = {keys_emoji_hands, "latin", "emojihands", false},
+  [EmojiArtTech] = {keys_emoji_art_tech, "latin", "emojiarttech", false},
+  [EmojiNatureFood] = {keys_emoji_nature_food, "latin", "emojinaturefood", false},
+  /* [Full] = {keys_full, "latin", "full", true}, // second parameter is the keymap name */
                                          // third parameter is the layout name
 										 // last parameter indicates if it's an alphabetical/primary layout
-  [FullWide] = {keys_full_wide, "latin", "fullwide", true},
-  [Special] = {keys_special, "latin", "special", false},
-  [SpecialPad] = {keys_specialpad, "latin", "specialpad", false},
-  [Simple] = {keys_simple, "latin", "simple", true},
+  /* [FullWide] = {keys_full_wide, "latin", "fullwide", true}, */
+  /* [Special] = {keys_special, "latin", "special", false}, */
+  /* [SpecialPad] = {keys_specialpad, "latin", "specialpad", false}, */
+  /* [Simple] = {keys_simple, "latin", "simple", true}, */
   [Cyrillic] = {keys_cyrillic, "cyrillic", "cyrillic", true},
-  [Dialer] = {keys_dialer, "latin", "dialer", false},
-  [Arabic] = {keys_arabic, "arabic", "arabic", true},
-  [Persian] = {keys_persian, "persian", "persian", true},
+  /* [Dialer] = {keys_dialer, "latin", "dialer", false}, */
+  /* [Arabic] = {keys_arabic, "arabic", "arabic", true}, */
+  /* [Persian] = {keys_persian, "persian", "persian", true}, */
   [Greek] = {keys_greek, "greek", "greek", true},
-  [Georgian] = {keys_georgian, "georgian", "georgian", true},
-  [Hebrew] = {keys_hebrew, "hebrew", "hebrew", true},
+  /* [Georgian] = {keys_georgian, "georgian", "georgian", true}, */
+  /* [Hebrew] = {keys_hebrew, "hebrew", "hebrew", true}, */
   [Emoji] = {keys_emoji, "latin", "emoji", false},
-  [Nav] = {keys_nav, "latin", "nav", false},
-  [Landscape] = {keys_landscape, "latin", "landscape", true},
-  [LandscapeSpecial] = {keys_landscape_special, "latin", "landscapespecial", true},
+  /* [Nav] = {keys_nav, "latin", "nav", false}, */
+  /* [Landscape] = {keys_landscape, "latin", "landscape", true}, */
+  /* [LandscapeSpecial] = {keys_landscape_special, "latin", "landscapespecial", true}, */
   [ComposeA] = {keys_compose_a, "latin"},
   [ComposeE] = {keys_compose_e, "latin"},
   [ComposeY] = {keys_compose_y, "latin"},
@@ -147,6 +159,8 @@ static struct layout layouts[NumLayouts] = {
 
   [Index] = {keys_index,"latin","index", false},
 };
+
+#include "wvkbd_emoji_layouts.h"
 
 /* key layouts
  *
@@ -659,340 +673,340 @@ static struct key keys_complete[] = {
 };
 
 
-static struct key keys_full[] = {
-  {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1},
-  {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1},
-  {"↑", "↑", 1.0, Code, KEY_UP, .scheme = 1},
-  {"↓", "↓", 1.0, Code, KEY_DOWN, .scheme = 1},
-  {"←", "←", 1.0, Code, KEY_LEFT, .scheme = 1},
-  {"→", "→", 1.0, Code, KEY_RIGHT, .scheme = 1},
-  {"'", "\"", 1.0, Code, KEY_APOSTROPHE, &layouts[ComposeBracket] },
-  {"-", "_", 1.0, Code, KEY_MINUS, &layouts[ComposeMath] },
-  {"/", ">", 1.0, Code, KEY_SLASH,  &layouts[ComposePunctuation] },
-  {"Tab", "Ins", 1.0, Code, KEY_TAB, .shift_code = KEY_INSERT, .scheme = 1},
-  {"", "", 0.0, EndRow},
+/* static struct key keys_full[] = { */
+/*   {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1}, */
+/*   {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1}, */
+/*   {"↑", "↑", 1.0, Code, KEY_UP, .scheme = 1}, */
+/*   {"↓", "↓", 1.0, Code, KEY_DOWN, .scheme = 1}, */
+/*   {"←", "←", 1.0, Code, KEY_LEFT, .scheme = 1}, */
+/*   {"→", "→", 1.0, Code, KEY_RIGHT, .scheme = 1}, */
+/*   {"'", "\"", 1.0, Code, KEY_APOSTROPHE, &layouts[ComposeBracket] }, */
+/*   {"-", "_", 1.0, Code, KEY_MINUS, &layouts[ComposeMath] }, */
+/*   {"/", ">", 1.0, Code, KEY_SLASH,  &layouts[ComposePunctuation] }, */
+/*   {"Tab", "Ins", 1.0, Code, KEY_TAB, .shift_code = KEY_INSERT, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"1", "!", 1.0, Code, KEY_1}, */
+/*   {"2", "@", 1.0, Code, KEY_2}, */
+/*   {"3", "#", 1.0, Code, KEY_3}, */
+/*   {"4", "$", 1.0, Code, KEY_4}, */
+/*   {"5", "%", 1.0, Code, KEY_5}, */
+/*   {"6", "^", 1.0, Code, KEY_6}, */
+/*   {"7", "&", 1.0, Code, KEY_7}, */
+/*   {"8", "*", 1.0, Code, KEY_8}, */
+/*   {"9", "(", 1.0, Code, KEY_9, &layouts[ComposeBracket]}, */
+/*   {"0", ")", 1.0, Code, KEY_0, &layouts[ComposeBracket]}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"q", "Q", 1.0, Code, KEY_Q, &layouts[Emoji]}, */
+/*   {"w", "W", 1.0, Code, KEY_W, &layouts[ComposeW]}, */
+/*   {"e", "E", 1.0, Code, KEY_E, &layouts[ComposeE]}, */
+/*   {"r", "R", 1.0, Code, KEY_R, &layouts[ComposeR]}, */
+/*   {"t", "T", 1.0, Code, KEY_T, &layouts[ComposeT]}, */
+/*   {"y", "Y", 1.0, Code, KEY_Y, &layouts[ComposeY]}, */
+/*   {"u", "U", 1.0, Code, KEY_U, &layouts[ComposeU]}, */
+/*   {"i", "I", 1.0, Code, KEY_I, &layouts[ComposeI]}, */
+/*   {"o", "O", 1.0, Code, KEY_O, &layouts[ComposeO]}, */
+/*   {"p", "P", 1.0, Code, KEY_P, &layouts[ComposeP]}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"", "", 0.5, Pad}, */
+/*   {"a", "A", 1.0, Code, KEY_A, &layouts[ComposeA]}, */
+/*   {"s", "S", 1.0, Code, KEY_S, &layouts[ComposeS]}, */
+/*   {"d", "D", 1.0, Code, KEY_D, &layouts[ComposeD]}, */
+/*   {"f", "F", 1.0, Code, KEY_F, &layouts[ComposeF]}, */
+/*   {"g", "G", 1.0, Code, KEY_G, &layouts[ComposeG]}, */
+/*   {"h", "H", 1.0, Code, KEY_H, &layouts[ComposeH]}, */
+/*   {"j", "J", 1.0, Code, KEY_J, &layouts[ComposeJ]}, */
+/*   {"k", "K", 1.0, Code, KEY_K, &layouts[ComposeK]}, */
+/*   {"l", "L", 1.0, Code, KEY_L, &layouts[ComposeL]}, */
+/*   {"", "", 0.5, Pad}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⇧", "⇫", 1.5, Mod, Shift, .scheme = 1}, */
+/*   {"z", "Z", 1.0, Code, KEY_Z, &layouts[ComposeZ]}, */
+/*   {"x", "X", 1.0, Code, KEY_X, &layouts[ComposeX]}, */
+/*   {"c", "C", 1.0, Code, KEY_C, &layouts[ComposeC]}, */
+/*   {"v", "V", 1.0, Code, KEY_V, &layouts[ComposeV]}, */
+/*   {"b", "B", 1.0, Code, KEY_B, &layouts[ComposeB]}, */
+/*   {"n", "N", 1.0, Code, KEY_N, &layouts[ComposeN]}, */
+/*   {"m", "M", 1.0, Code, KEY_M, &layouts[ComposeM]}, */
+/*   {"⌫", "⌫", 1.5, Code, KEY_BACKSPACE, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⌨͕", "⌨͔", 1.5, NextLayer, .scheme = 1}, */
+/*   {"Cmp", "Cmp", 1.0, Compose, .scheme = 1}, */
+/*   {",", "'", 1.0, Code, KEY_COMMA, &layouts[ComposeMath]}, */
+/*   {"", "Tab", 4.0, Code, KEY_SPACE}, */
+/*   {".", "?", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]}, */
+/*   {"Enter", "Enter", 1.5, Code, KEY_ENTER, .scheme = 1}, */
+/*  */
+/*   [> end of layout <] */
+/*   {"", "", 0.0, Last}, */
+/* }; */
 
-  {"1", "!", 1.0, Code, KEY_1},
-  {"2", "@", 1.0, Code, KEY_2},
-  {"3", "#", 1.0, Code, KEY_3},
-  {"4", "$", 1.0, Code, KEY_4},
-  {"5", "%", 1.0, Code, KEY_5},
-  {"6", "^", 1.0, Code, KEY_6},
-  {"7", "&", 1.0, Code, KEY_7},
-  {"8", "*", 1.0, Code, KEY_8},
-  {"9", "(", 1.0, Code, KEY_9, &layouts[ComposeBracket]},
-  {"0", ")", 1.0, Code, KEY_0, &layouts[ComposeBracket]},
-  {"", "", 0.0, EndRow},
+/* static struct key keys_full_wide[] = { */
+/*   {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1}, */
+/*   {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1}, */
+/*   {"↑", "↑", 1.0, Code, KEY_UP, .scheme = 1}, */
+/*   {"↓", "↓", 1.0, Code, KEY_DOWN, .scheme = 1}, */
+/*   {"←", "←", 1.0, Code, KEY_LEFT, .scheme = 1}, */
+/*   {"→", "→", 1.0, Code, KEY_RIGHT, .scheme = 1}, */
+/*   {"'", "\"", 1.0, Code, KEY_APOSTROPHE, &layouts[ComposeBracket] }, */
+/*   {";", ":", 1.0, Code, KEY_SEMICOLON, &layouts[ComposePunctuation] }, */
+/*   {"/", ">", 1.0, Code, KEY_SLASH,  &layouts[ComposePunctuation] }, */
+/*   {"Tab", "Ins", 1.0, Code, KEY_TAB, .shift_code = KEY_INSERT, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"1", "!", 1.0, Code, KEY_1}, */
+/*   {"2", "@", 1.0, Code, KEY_2}, */
+/*   {"3", "#", 1.0, Code, KEY_3}, */
+/*   {"4", "$", 1.0, Code, KEY_4}, */
+/*   {"5", "%", 1.0, Code, KEY_5}, */
+/*   {"6", "^", 1.0, Code, KEY_6}, */
+/*   {"7", "&", 1.0, Code, KEY_7}, */
+/*   {"8", "*", 1.0, Code, KEY_8}, */
+/*   {"9", "(", 1.0, Code, KEY_9, &layouts[ComposeBracket]}, */
+/*   {"0", ")", 1.0, Code, KEY_0, &layouts[ComposeBracket]}, */
+/*   {"-", "_", 1.0, Code, KEY_MINUS, &layouts[ComposeMath] }, */
+/*   {"=", "+", 1.0, Code, KEY_EQUAL, &layouts[ComposeMath] }, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"q", "Q", 1.0, Code, KEY_Q, &layouts[Emoji]}, */
+/*   {"w", "W", 1.0, Code, KEY_W, &layouts[ComposeW]}, */
+/*   {"e", "E", 1.0, Code, KEY_E, &layouts[ComposeE]}, */
+/*   {"r", "R", 1.0, Code, KEY_R, &layouts[ComposeR]}, */
+/*   {"t", "T", 1.0, Code, KEY_T, &layouts[ComposeT]}, */
+/*   {"y", "Y", 1.0, Code, KEY_Y, &layouts[ComposeY]}, */
+/*   {"u", "U", 1.0, Code, KEY_U, &layouts[ComposeU]}, */
+/*   {"i", "I", 1.0, Code, KEY_I, &layouts[ComposeI]}, */
+/*   {"o", "O", 1.0, Code, KEY_O, &layouts[ComposeO]}, */
+/*   {"p", "P", 1.0, Code, KEY_P, &layouts[ComposeP]}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"", "", 0.5, Pad}, */
+/*   {"a", "A", 1.0, Code, KEY_A, &layouts[ComposeA]}, */
+/*   {"s", "S", 1.0, Code, KEY_S, &layouts[ComposeS]}, */
+/*   {"d", "D", 1.0, Code, KEY_D, &layouts[ComposeD]}, */
+/*   {"f", "F", 1.0, Code, KEY_F, &layouts[ComposeF]}, */
+/*   {"g", "G", 1.0, Code, KEY_G, &layouts[ComposeG]}, */
+/*   {"h", "H", 1.0, Code, KEY_H, &layouts[ComposeH]}, */
+/*   {"j", "J", 1.0, Code, KEY_J, &layouts[ComposeJ]}, */
+/*   {"k", "K", 1.0, Code, KEY_K, &layouts[ComposeK]}, */
+/*   {"l", "L", 1.0, Code, KEY_L, &layouts[ComposeL]}, */
+/*   {"", "", 0.5, Pad}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⇧", "⇫", 1.5, Mod, Shift, .scheme = 1}, */
+/*   {"z", "Z", 1.0, Code, KEY_Z, &layouts[ComposeZ]}, */
+/*   {"x", "X", 1.0, Code, KEY_X, &layouts[ComposeX]}, */
+/*   {"c", "C", 1.0, Code, KEY_C, &layouts[ComposeC]}, */
+/*   {"v", "V", 1.0, Code, KEY_V, &layouts[ComposeV]}, */
+/*   {"b", "B", 1.0, Code, KEY_B, &layouts[ComposeB]}, */
+/*   {"n", "N", 1.0, Code, KEY_N, &layouts[ComposeN]}, */
+/*   {"m", "M", 1.0, Code, KEY_M, &layouts[ComposeM]}, */
+/*   {"⌫", "⌫", 1.5, Code, KEY_BACKSPACE, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⌨͕", "⌨͔", 1.5, NextLayer, .scheme = 1}, */
+/*   {"Cmp", "Cmp", 1.0, Compose, .scheme = 1}, */
+/*   {",", "'", 1.0, Code, KEY_COMMA, &layouts[ComposeMath]}, */
+/*   {"", "Tab", 4.0, Code, KEY_SPACE}, */
+/*   {".", "?", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]}, */
+/*   {"Enter", "Enter", 1.5, Code, KEY_ENTER, .scheme = 1}, */
+/*  */
+/*   [> end of layout <] */
+/*   {"", "", 0.0, Last}, */
+/* }; */
 
-  {"q", "Q", 1.0, Code, KEY_Q, &layouts[Emoji]},
-  {"w", "W", 1.0, Code, KEY_W, &layouts[ComposeW]},
-  {"e", "E", 1.0, Code, KEY_E, &layouts[ComposeE]},
-  {"r", "R", 1.0, Code, KEY_R, &layouts[ComposeR]},
-  {"t", "T", 1.0, Code, KEY_T, &layouts[ComposeT]},
-  {"y", "Y", 1.0, Code, KEY_Y, &layouts[ComposeY]},
-  {"u", "U", 1.0, Code, KEY_U, &layouts[ComposeU]},
-  {"i", "I", 1.0, Code, KEY_I, &layouts[ComposeI]},
-  {"o", "O", 1.0, Code, KEY_O, &layouts[ComposeO]},
-  {"p", "P", 1.0, Code, KEY_P, &layouts[ComposeP]},
-  {"", "", 0.0, EndRow},
+/* static struct key keys_special[] = { */
+/*   {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1}, */
+/*   {"Alt", "Alt", 1.0, Mod, Alt, .scheme = 1}, */
+/*   {"↑", "↑", 1.0, Code, KEY_UP, .scheme = 1}, */
+/*   {"↓", "↓", 1.0, Code, KEY_DOWN, .scheme = 1}, */
+/*   {"←", "←", 1.0, Code, KEY_LEFT, .scheme = 1}, */
+/*   {"→", "→", 1.0, Code, KEY_RIGHT, .scheme = 1}, */
+/*   {"⇈", "⇈", 1.0, Code, KEY_PAGEUP, .scheme = 1}, */
+/*   {"⇊", "⇊", 1.0, Code, KEY_PAGEDOWN, .scheme = 1}, */
+/*   {"⇤", "⇤", 1.0, Code, KEY_HOME, .scheme = 1}, */
+/*   {"⇥", "⇥", 1.0, Code, KEY_END, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"1", "!", 1.0, Code, KEY_1}, */
+/*   {"2", "@", 1.0, Code, KEY_2}, */
+/*   {"3", "#", 1.0, Code, KEY_3}, */
+/*   {"4", "$", 1.0, Code, KEY_4}, */
+/*   {"5", "%", 1.0, Code, KEY_5}, */
+/*   {"6", "^", 1.0, Code, KEY_6}, */
+/*   {"7", "&", 1.0, Code, KEY_7}, */
+/*   {"8", "*", 1.0, Code, KEY_8}, */
+/*   {"9", "(", 1.0, Code, KEY_9, &layouts[ComposeBracket]}, */
+/*   {"0", ")", 1.0, Code, KEY_0, &layouts[ComposeBracket]}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"CpL", "CpL", 1.0, Mod, CapsLock, .scheme = 1}, */
+/*   {"Sup", "Sup", 1.0, Mod, Super, .scheme = 1}, */
+/*   {"`", "~", 1.0, Code, KEY_GRAVE}, */
+/*   {"'", "\"", 1.0, Code, KEY_APOSTROPHE}, */
+/*   {"-", "_", 1.0, Code, KEY_MINUS}, */
+/*   {"=", "+", 1.0, Code, KEY_EQUAL}, */
+/*   {"[", "{", 1.0, Code, KEY_LEFTBRACE}, */
+/*   {"]", "}", 1.0, Code, KEY_RIGHTBRACE}, */
+/*   {"\\", "|", 1.0, Code, KEY_BACKSLASH}, */
+/*   {"Del", "Del", 1.0, Code, KEY_DELETE, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⇧", "⇫", 2.0, Mod, Shift, .scheme = 1}, */
+/*   {";", ":", 1.0, Code, KEY_SEMICOLON}, */
+/*   {"/", ">", 1.0, Code, KEY_SLASH}, */
+/*   {"<", "«", 1.0, Code, KEY_COMMA, 0, AltGr}, */
+/*   {">", "»", 1.0, Code, KEY_DOT, 0, AltGr}, */
+/*   {"¡", "¿", 1.0, Code, KEY_MENU}, */
+/*   {"🙂", "🙂", 1.0, Layout, 0, &layouts[Emoji]}, */
+/*   {"AGr", "AGr", 1.0, Mod, AltGr, .scheme = 1}, */
+/*   {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"Abc", "Abc", 1.0, BackLayer, .scheme = 1}, */
+/*   {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1}, */
+/*   {",", "'", 1.0, Code, KEY_COMMA, &layouts[ComposeMath]}, */
+/*   {"", "Tab", 4.0, Code, KEY_SPACE}, */
+/*   {".", "?", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]}, */
+/*   {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1}, */
+/*  */
+/*   [> end of layout <] */
+/*   {"", "", 0.0, Last}, */
+/* }; */
 
-  {"", "", 0.5, Pad},
-  {"a", "A", 1.0, Code, KEY_A, &layouts[ComposeA]},
-  {"s", "S", 1.0, Code, KEY_S, &layouts[ComposeS]},
-  {"d", "D", 1.0, Code, KEY_D, &layouts[ComposeD]},
-  {"f", "F", 1.0, Code, KEY_F, &layouts[ComposeF]},
-  {"g", "G", 1.0, Code, KEY_G, &layouts[ComposeG]},
-  {"h", "H", 1.0, Code, KEY_H, &layouts[ComposeH]},
-  {"j", "J", 1.0, Code, KEY_J, &layouts[ComposeJ]},
-  {"k", "K", 1.0, Code, KEY_K, &layouts[ComposeK]},
-  {"l", "L", 1.0, Code, KEY_L, &layouts[ComposeL]},
-  {"", "", 0.5, Pad},
-  {"", "", 0.0, EndRow},
+/* static struct key keys_specialpad[] = { */
+/*   {"⎋", "⎋", 1.0, Code, KEY_ESC, .scheme = 1}, */
+/*   {"↑", "↑", 1.0, Code, KEY_UP, .scheme = 1}, */
+/*   {"⇈", "⇈", 1.0, Code, KEY_PAGEUP, .scheme = 1}, */
+/*   {"`", "~", 1.0, Code, KEY_GRAVE}, */
+/*   {"\\", "|", 1.0, Code, KEY_BACKSLASH}, */
+/*   {"/", ">", 1.0, Code, KEY_SLASH}, */
+/*   {"1", "!", 1.0, Code, KEY_1}, */
+/*   {"2", "@", 1.0, Code, KEY_2}, */
+/*   {"3", "#", 1.0, Code, KEY_3}, */
+/*   {"⌦", "⌦", 1.0, Code, KEY_DELETE, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*   //{"Tab", "Tab", 1.0, Code, KEY_TAB, .scheme = 1}, */
+/*   {"←", "←", 1.0, Code, KEY_LEFT, .scheme = 1}, */
+/*   {"", "↹", 1.0, Code, KEY_SPACE}, */
+/*   {"→", "→", 1.0, Code, KEY_RIGHT, .scheme = 1}, */
+/*   {".", "?", 1.0, Code, KEY_DOT}, */
+/*   {"[", "{", 1.0, Code, KEY_LEFTBRACE}, */
+/*   {"]", "}", 1.0, Code, KEY_RIGHTBRACE}, */
+/*   {"4", "$", 1.0, Code, KEY_4}, */
+/*   {"5", "%", 1.0, Code, KEY_5}, */
+/*   {"6", "^", 1.0, Code, KEY_6}, */
+/*   {"'", "\"", 1.0, Code, KEY_APOSTROPHE}, */
+/*   {"", "", 0.0, EndRow}, */
+/*   {"⇧", "⇫", 1.0, Mod, Shift, .scheme = 1}, */
+/*   {"↓", "↓", 1.0, Code, KEY_DOWN, .scheme = 1}, */
+/*   {"⇊", "⇊", 1.0, Code, KEY_PAGEDOWN, .scheme = 1}, */
+/*   {";", ":", 1.0, Code, KEY_SEMICOLON}, */
+/*   {"<", "«", 1.0, Code, KEY_COMMA, 0, AltGr}, */
+/*   {">", "»", 1.0, Code, KEY_DOT, 0, AltGr}, */
+/*   {"7", "&", 1.0, Code, KEY_7}, */
+/*   {"8", "*", 1.0, Code, KEY_8}, */
+/*   {"9", "(", 1.0, Code, KEY_9}, */
+/*   {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1}, */
+/*   {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1}, */
+/*   {"Alt", "Alt", 1.0, Mod, Alt, .scheme = 1}, */
+/*   {"Sup", "Sup", 1.0, Mod, Super, .scheme = 1}, */
+/*  */
+/*   {"⇤", "⇤", 1.0, Code, KEY_HOME, .scheme = 1}, */
+/*   {"⇥", "⇥", 1.0, Code, KEY_END, .scheme = 1}, */
+/*   {"-", "_", 1.0, Code, KEY_MINUS}, */
+/*   {"0", ")", 1.0, Code, KEY_0}, */
+/*   {"=", "+", 1.0, Code, KEY_EQUAL}, */
+/*   {"↵", "↵", 1.0, Code, KEY_ENTER, .scheme = 1}, */
+/*   //{",", "'", 1.0, Code, KEY_COMMA}, */
+/*   [> end of layout <] */
+/*   {"", "", 0.0, Last}, */
+/* }; */
 
-  {"⇧", "⇫", 1.5, Mod, Shift, .scheme = 1},
-  {"z", "Z", 1.0, Code, KEY_Z, &layouts[ComposeZ]},
-  {"x", "X", 1.0, Code, KEY_X, &layouts[ComposeX]},
-  {"c", "C", 1.0, Code, KEY_C, &layouts[ComposeC]},
-  {"v", "V", 1.0, Code, KEY_V, &layouts[ComposeV]},
-  {"b", "B", 1.0, Code, KEY_B, &layouts[ComposeB]},
-  {"n", "N", 1.0, Code, KEY_N, &layouts[ComposeN]},
-  {"m", "M", 1.0, Code, KEY_M, &layouts[ComposeM]},
-  {"⌫", "⌫", 1.5, Code, KEY_BACKSPACE, .scheme = 1},
-  {"", "", 0.0, EndRow},
+/* static struct key keys_simple[] = { */
+/*   {"q", "Q", 1.0, Code, KEY_Q, &layouts[Emoji]}, */
+/*   {"w", "W", 1.0, Code, KEY_W, &layouts[ComposeW]}, */
+/*   {"e", "E", 1.0, Code, KEY_E, &layouts[ComposeE]}, */
+/*   {"r", "R", 1.0, Code, KEY_R, &layouts[ComposeR]}, */
+/*   {"t", "T", 1.0, Code, KEY_T, &layouts[ComposeT]}, */
+/*   {"y", "Y", 1.0, Code, KEY_Y, &layouts[ComposeY]}, */
+/*   {"u", "U", 1.0, Code, KEY_U, &layouts[ComposeU]}, */
+/*   {"i", "I", 1.0, Code, KEY_I, &layouts[ComposeI]}, */
+/*   {"o", "O", 1.0, Code, KEY_O, &layouts[ComposeO]}, */
+/*   {"p", "P", 1.0, Code, KEY_P, &layouts[ComposeP]}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"", "", 0.5, Pad}, */
+/*   {"a", "A", 1.0, Code, KEY_A, &layouts[ComposeA]}, */
+/*   {"s", "S", 1.0, Code, KEY_S, &layouts[ComposeS]}, */
+/*   {"d", "D", 1.0, Code, KEY_D, &layouts[ComposeD]}, */
+/*   {"f", "F", 1.0, Code, KEY_F, &layouts[ComposeF]}, */
+/*   {"g", "G", 1.0, Code, KEY_G, &layouts[ComposeG]}, */
+/*   {"h", "H", 1.0, Code, KEY_H, &layouts[ComposeH]}, */
+/*   {"j", "J", 1.0, Code, KEY_J, &layouts[ComposeJ]}, */
+/*   {"k", "K", 1.0, Code, KEY_K, &layouts[ComposeK]}, */
+/*   {"l", "L", 1.0, Code, KEY_L, &layouts[ComposeL]}, */
+/*   {"", "", 0.5, Pad}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⇧", "⇫", 1.5, Mod, Shift, .scheme = 1}, */
+/*   {"z", "Z", 1.0, Code, KEY_Z, &layouts[ComposeZ]}, */
+/*   {"x", "X", 1.0, Code, KEY_X, &layouts[ComposeX]}, */
+/*   {"c", "C", 1.0, Code, KEY_C, &layouts[ComposeC]}, */
+/*   {"v", "V", 1.0, Code, KEY_V, &layouts[ComposeV]}, */
+/*   {"b", "B", 1.0, Code, KEY_B, &layouts[ComposeB]}, */
+/*   {"n", "N", 1.0, Code, KEY_N, &layouts[ComposeN]}, */
+/*   {"m", "M", 1.0, Code, KEY_M, &layouts[ComposeM]}, */
+/*   {"⌫", "⌫", 1.5, Code, KEY_BACKSPACE, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1}, */
+/*   {"Cmp", "Cmp", 1.0, Compose, .scheme = 1}, */
+/*   {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1}, */
+/*   {"-", "_", 0.75, Code, KEY_MINUS, &layouts[ComposeMath]}, */
+/*   {",", "'", 0.75, Code, KEY_COMMA, &layouts[ComposeBracket]}, */
+/*   {"", "Tab", 3.0, Code, KEY_SPACE}, */
+/*   {".", "?", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]}, */
+/*   {"Enter", "Enter", 1.5, Code, KEY_ENTER, .scheme = 1}, */
+/*  */
+/*   [> end of layout <] */
+/*   {"", "", 0.0, Last}, */
+/* }; */
 
-  {"⌨͕", "⌨͔", 1.5, NextLayer, .scheme = 1},
-  {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
-  {",", "'", 1.0, Code, KEY_COMMA, &layouts[ComposeMath]},
-  {"", "Tab", 4.0, Code, KEY_SPACE},
-  {".", "?", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]},
-  {"Enter", "Enter", 1.5, Code, KEY_ENTER, .scheme = 1},
-
-  /* end of layout */
-  {"", "", 0.0, Last},
-};
-
-static struct key keys_full_wide[] = {
-  {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1},
-  {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1},
-  {"↑", "↑", 1.0, Code, KEY_UP, .scheme = 1},
-  {"↓", "↓", 1.0, Code, KEY_DOWN, .scheme = 1},
-  {"←", "←", 1.0, Code, KEY_LEFT, .scheme = 1},
-  {"→", "→", 1.0, Code, KEY_RIGHT, .scheme = 1},
-  {"'", "\"", 1.0, Code, KEY_APOSTROPHE, &layouts[ComposeBracket] },
-  {";", ":", 1.0, Code, KEY_SEMICOLON, &layouts[ComposePunctuation] },
-  {"/", ">", 1.0, Code, KEY_SLASH,  &layouts[ComposePunctuation] },
-  {"Tab", "Ins", 1.0, Code, KEY_TAB, .shift_code = KEY_INSERT, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"1", "!", 1.0, Code, KEY_1},
-  {"2", "@", 1.0, Code, KEY_2},
-  {"3", "#", 1.0, Code, KEY_3},
-  {"4", "$", 1.0, Code, KEY_4},
-  {"5", "%", 1.0, Code, KEY_5},
-  {"6", "^", 1.0, Code, KEY_6},
-  {"7", "&", 1.0, Code, KEY_7},
-  {"8", "*", 1.0, Code, KEY_8},
-  {"9", "(", 1.0, Code, KEY_9, &layouts[ComposeBracket]},
-  {"0", ")", 1.0, Code, KEY_0, &layouts[ComposeBracket]},
-  {"-", "_", 1.0, Code, KEY_MINUS, &layouts[ComposeMath] },
-  {"=", "+", 1.0, Code, KEY_EQUAL, &layouts[ComposeMath] },
-  {"", "", 0.0, EndRow},
-
-  {"q", "Q", 1.0, Code, KEY_Q, &layouts[Emoji]},
-  {"w", "W", 1.0, Code, KEY_W, &layouts[ComposeW]},
-  {"e", "E", 1.0, Code, KEY_E, &layouts[ComposeE]},
-  {"r", "R", 1.0, Code, KEY_R, &layouts[ComposeR]},
-  {"t", "T", 1.0, Code, KEY_T, &layouts[ComposeT]},
-  {"y", "Y", 1.0, Code, KEY_Y, &layouts[ComposeY]},
-  {"u", "U", 1.0, Code, KEY_U, &layouts[ComposeU]},
-  {"i", "I", 1.0, Code, KEY_I, &layouts[ComposeI]},
-  {"o", "O", 1.0, Code, KEY_O, &layouts[ComposeO]},
-  {"p", "P", 1.0, Code, KEY_P, &layouts[ComposeP]},
-  {"", "", 0.0, EndRow},
-
-  {"", "", 0.5, Pad},
-  {"a", "A", 1.0, Code, KEY_A, &layouts[ComposeA]},
-  {"s", "S", 1.0, Code, KEY_S, &layouts[ComposeS]},
-  {"d", "D", 1.0, Code, KEY_D, &layouts[ComposeD]},
-  {"f", "F", 1.0, Code, KEY_F, &layouts[ComposeF]},
-  {"g", "G", 1.0, Code, KEY_G, &layouts[ComposeG]},
-  {"h", "H", 1.0, Code, KEY_H, &layouts[ComposeH]},
-  {"j", "J", 1.0, Code, KEY_J, &layouts[ComposeJ]},
-  {"k", "K", 1.0, Code, KEY_K, &layouts[ComposeK]},
-  {"l", "L", 1.0, Code, KEY_L, &layouts[ComposeL]},
-  {"", "", 0.5, Pad},
-  {"", "", 0.0, EndRow},
-
-  {"⇧", "⇫", 1.5, Mod, Shift, .scheme = 1},
-  {"z", "Z", 1.0, Code, KEY_Z, &layouts[ComposeZ]},
-  {"x", "X", 1.0, Code, KEY_X, &layouts[ComposeX]},
-  {"c", "C", 1.0, Code, KEY_C, &layouts[ComposeC]},
-  {"v", "V", 1.0, Code, KEY_V, &layouts[ComposeV]},
-  {"b", "B", 1.0, Code, KEY_B, &layouts[ComposeB]},
-  {"n", "N", 1.0, Code, KEY_N, &layouts[ComposeN]},
-  {"m", "M", 1.0, Code, KEY_M, &layouts[ComposeM]},
-  {"⌫", "⌫", 1.5, Code, KEY_BACKSPACE, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"⌨͕", "⌨͔", 1.5, NextLayer, .scheme = 1},
-  {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
-  {",", "'", 1.0, Code, KEY_COMMA, &layouts[ComposeMath]},
-  {"", "Tab", 4.0, Code, KEY_SPACE},
-  {".", "?", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]},
-  {"Enter", "Enter", 1.5, Code, KEY_ENTER, .scheme = 1},
-
-  /* end of layout */
-  {"", "", 0.0, Last},
-};
-
-static struct key keys_special[] = {
-  {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1},
-  {"Alt", "Alt", 1.0, Mod, Alt, .scheme = 1},
-  {"↑", "↑", 1.0, Code, KEY_UP, .scheme = 1},
-  {"↓", "↓", 1.0, Code, KEY_DOWN, .scheme = 1},
-  {"←", "←", 1.0, Code, KEY_LEFT, .scheme = 1},
-  {"→", "→", 1.0, Code, KEY_RIGHT, .scheme = 1},
-  {"⇈", "⇈", 1.0, Code, KEY_PAGEUP, .scheme = 1},
-  {"⇊", "⇊", 1.0, Code, KEY_PAGEDOWN, .scheme = 1},
-  {"⇤", "⇤", 1.0, Code, KEY_HOME, .scheme = 1},
-  {"⇥", "⇥", 1.0, Code, KEY_END, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"1", "!", 1.0, Code, KEY_1},
-  {"2", "@", 1.0, Code, KEY_2},
-  {"3", "#", 1.0, Code, KEY_3},
-  {"4", "$", 1.0, Code, KEY_4},
-  {"5", "%", 1.0, Code, KEY_5},
-  {"6", "^", 1.0, Code, KEY_6},
-  {"7", "&", 1.0, Code, KEY_7},
-  {"8", "*", 1.0, Code, KEY_8},
-  {"9", "(", 1.0, Code, KEY_9, &layouts[ComposeBracket]},
-  {"0", ")", 1.0, Code, KEY_0, &layouts[ComposeBracket]},
-  {"", "", 0.0, EndRow},
-
-  {"CpL", "CpL", 1.0, Mod, CapsLock, .scheme = 1},
-  {"Sup", "Sup", 1.0, Mod, Super, .scheme = 1},
-  {"`", "~", 1.0, Code, KEY_GRAVE},
-  {"'", "\"", 1.0, Code, KEY_APOSTROPHE},
-  {"-", "_", 1.0, Code, KEY_MINUS},
-  {"=", "+", 1.0, Code, KEY_EQUAL},
-  {"[", "{", 1.0, Code, KEY_LEFTBRACE},
-  {"]", "}", 1.0, Code, KEY_RIGHTBRACE},
-  {"\\", "|", 1.0, Code, KEY_BACKSLASH},
-  {"Del", "Del", 1.0, Code, KEY_DELETE, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"⇧", "⇫", 2.0, Mod, Shift, .scheme = 1},
-  {";", ":", 1.0, Code, KEY_SEMICOLON},
-  {"/", ">", 1.0, Code, KEY_SLASH},
-  {"<", "«", 1.0, Code, KEY_COMMA, 0, AltGr},
-  {">", "»", 1.0, Code, KEY_DOT, 0, AltGr},
-  {"¡", "¿", 1.0, Code, KEY_MENU},
-  {"🙂", "🙂", 1.0, Layout, 0, &layouts[Emoji]},
-  {"AGr", "AGr", 1.0, Mod, AltGr, .scheme = 1},
-  {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"Abc", "Abc", 1.0, BackLayer, .scheme = 1},
-  {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1},
-  {",", "'", 1.0, Code, KEY_COMMA, &layouts[ComposeMath]},
-  {"", "Tab", 4.0, Code, KEY_SPACE},
-  {".", "?", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]},
-  {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1},
-
-  /* end of layout */
-  {"", "", 0.0, Last},
-};
-
-static struct key keys_specialpad[] = {
-  {"⎋", "⎋", 1.0, Code, KEY_ESC, .scheme = 1},
-  {"↑", "↑", 1.0, Code, KEY_UP, .scheme = 1},
-  {"⇈", "⇈", 1.0, Code, KEY_PAGEUP, .scheme = 1},
-  {"`", "~", 1.0, Code, KEY_GRAVE},
-  {"\\", "|", 1.0, Code, KEY_BACKSLASH},
-  {"/", ">", 1.0, Code, KEY_SLASH},
-  {"1", "!", 1.0, Code, KEY_1},
-  {"2", "@", 1.0, Code, KEY_2},
-  {"3", "#", 1.0, Code, KEY_3},
-  {"⌦", "⌦", 1.0, Code, KEY_DELETE, .scheme = 1},
-  {"", "", 0.0, EndRow},
-  //{"Tab", "Tab", 1.0, Code, KEY_TAB, .scheme = 1},
-  {"←", "←", 1.0, Code, KEY_LEFT, .scheme = 1},
-  {"", "↹", 1.0, Code, KEY_SPACE},
-  {"→", "→", 1.0, Code, KEY_RIGHT, .scheme = 1},
-  {".", "?", 1.0, Code, KEY_DOT},
-  {"[", "{", 1.0, Code, KEY_LEFTBRACE},
-  {"]", "}", 1.0, Code, KEY_RIGHTBRACE},
-  {"4", "$", 1.0, Code, KEY_4},
-  {"5", "%", 1.0, Code, KEY_5},
-  {"6", "^", 1.0, Code, KEY_6},
-  {"'", "\"", 1.0, Code, KEY_APOSTROPHE},
-  {"", "", 0.0, EndRow},
-  {"⇧", "⇫", 1.0, Mod, Shift, .scheme = 1},
-  {"↓", "↓", 1.0, Code, KEY_DOWN, .scheme = 1},
-  {"⇊", "⇊", 1.0, Code, KEY_PAGEDOWN, .scheme = 1},
-  {";", ":", 1.0, Code, KEY_SEMICOLON},
-  {"<", "«", 1.0, Code, KEY_COMMA, 0, AltGr},
-  {">", "»", 1.0, Code, KEY_DOT, 0, AltGr},
-  {"7", "&", 1.0, Code, KEY_7},
-  {"8", "*", 1.0, Code, KEY_8},
-  {"9", "(", 1.0, Code, KEY_9},
-  {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1},
-  {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1},
-  {"Alt", "Alt", 1.0, Mod, Alt, .scheme = 1},
-  {"Sup", "Sup", 1.0, Mod, Super, .scheme = 1},
-
-  {"⇤", "⇤", 1.0, Code, KEY_HOME, .scheme = 1},
-  {"⇥", "⇥", 1.0, Code, KEY_END, .scheme = 1},
-  {"-", "_", 1.0, Code, KEY_MINUS},
-  {"0", ")", 1.0, Code, KEY_0},
-  {"=", "+", 1.0, Code, KEY_EQUAL},
-  {"↵", "↵", 1.0, Code, KEY_ENTER, .scheme = 1},
-  //{",", "'", 1.0, Code, KEY_COMMA},
-  /* end of layout */
-  {"", "", 0.0, Last},
-};
-
-static struct key keys_simple[] = {
-  {"q", "Q", 1.0, Code, KEY_Q, &layouts[Emoji]},
-  {"w", "W", 1.0, Code, KEY_W, &layouts[ComposeW]},
-  {"e", "E", 1.0, Code, KEY_E, &layouts[ComposeE]},
-  {"r", "R", 1.0, Code, KEY_R, &layouts[ComposeR]},
-  {"t", "T", 1.0, Code, KEY_T, &layouts[ComposeT]},
-  {"y", "Y", 1.0, Code, KEY_Y, &layouts[ComposeY]},
-  {"u", "U", 1.0, Code, KEY_U, &layouts[ComposeU]},
-  {"i", "I", 1.0, Code, KEY_I, &layouts[ComposeI]},
-  {"o", "O", 1.0, Code, KEY_O, &layouts[ComposeO]},
-  {"p", "P", 1.0, Code, KEY_P, &layouts[ComposeP]},
-  {"", "", 0.0, EndRow},
-
-  {"", "", 0.5, Pad},
-  {"a", "A", 1.0, Code, KEY_A, &layouts[ComposeA]},
-  {"s", "S", 1.0, Code, KEY_S, &layouts[ComposeS]},
-  {"d", "D", 1.0, Code, KEY_D, &layouts[ComposeD]},
-  {"f", "F", 1.0, Code, KEY_F, &layouts[ComposeF]},
-  {"g", "G", 1.0, Code, KEY_G, &layouts[ComposeG]},
-  {"h", "H", 1.0, Code, KEY_H, &layouts[ComposeH]},
-  {"j", "J", 1.0, Code, KEY_J, &layouts[ComposeJ]},
-  {"k", "K", 1.0, Code, KEY_K, &layouts[ComposeK]},
-  {"l", "L", 1.0, Code, KEY_L, &layouts[ComposeL]},
-  {"", "", 0.5, Pad},
-  {"", "", 0.0, EndRow},
-
-  {"⇧", "⇫", 1.5, Mod, Shift, .scheme = 1},
-  {"z", "Z", 1.0, Code, KEY_Z, &layouts[ComposeZ]},
-  {"x", "X", 1.0, Code, KEY_X, &layouts[ComposeX]},
-  {"c", "C", 1.0, Code, KEY_C, &layouts[ComposeC]},
-  {"v", "V", 1.0, Code, KEY_V, &layouts[ComposeV]},
-  {"b", "B", 1.0, Code, KEY_B, &layouts[ComposeB]},
-  {"n", "N", 1.0, Code, KEY_N, &layouts[ComposeN]},
-  {"m", "M", 1.0, Code, KEY_M, &layouts[ComposeM]},
-  {"⌫", "⌫", 1.5, Code, KEY_BACKSPACE, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1},
-  {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
-  {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1},
-  {"-", "_", 0.75, Code, KEY_MINUS, &layouts[ComposeMath]},
-  {",", "'", 0.75, Code, KEY_COMMA, &layouts[ComposeBracket]},
-  {"", "Tab", 3.0, Code, KEY_SPACE},
-  {".", "?", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]},
-  {"Enter", "Enter", 1.5, Code, KEY_ENTER, .scheme = 1},
-
-  /* end of layout */
-  {"", "", 0.0, Last},
-};
-
-static struct key keys_dialer[] = {
-  {"Esc", "Esc", 1.0, Code, KEY_ESC},
-  {"+","+", 1.0, Code, KEY_KPPLUS},
-  {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE},
-  {"", "", 0.0, EndRow},
-  {"1", "1", 1.0, Code, KEY_1},
-  {"2", "2", 1.0, Code, KEY_2},
-  {"3", "3", 1.0, Code, KEY_3},
-  {"", "", 0.0, EndRow},
-  {"4", "4", 1.0, Code, KEY_4},
-  {"5", "5", 1.0, Code, KEY_5},
-  {"6", "6", 1.0, Code, KEY_6},
-  {"", "", 0.0, EndRow},
-  {"7", "7", 1.0, Code, KEY_7},
-  {"8", "8", 1.0, Code, KEY_8},
-  {"9", "9", 1.0, Code, KEY_9},
-  {"", "", 0.0, EndRow},
-  {"*", "*", 1.0, Code, KEY_KPASTERISK},
-  {"0", "0", 1.0, Code, KEY_0},
-  {"#", "#", 1.0, Code, KEY_3, 0, Shift},
-  {"", "", 0.0, EndRow},
-  {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1},
-  {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1},
-
-  /* end of layout */
-  {"", "", 0.0, Last},
-};
+/* static struct key keys_dialer[] = { */
+/*   {"Esc", "Esc", 1.0, Code, KEY_ESC}, */
+/*   {"+","+", 1.0, Code, KEY_KPPLUS}, */
+/*   {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE}, */
+/*   {"", "", 0.0, EndRow}, */
+/*   {"1", "1", 1.0, Code, KEY_1}, */
+/*   {"2", "2", 1.0, Code, KEY_2}, */
+/*   {"3", "3", 1.0, Code, KEY_3}, */
+/*   {"", "", 0.0, EndRow}, */
+/*   {"4", "4", 1.0, Code, KEY_4}, */
+/*   {"5", "5", 1.0, Code, KEY_5}, */
+/*   {"6", "6", 1.0, Code, KEY_6}, */
+/*   {"", "", 0.0, EndRow}, */
+/*   {"7", "7", 1.0, Code, KEY_7}, */
+/*   {"8", "8", 1.0, Code, KEY_8}, */
+/*   {"9", "9", 1.0, Code, KEY_9}, */
+/*   {"", "", 0.0, EndRow}, */
+/*   {"*", "*", 1.0, Code, KEY_KPASTERISK}, */
+/*   {"0", "0", 1.0, Code, KEY_0}, */
+/*   {"#", "#", 1.0, Code, KEY_3, 0, Shift}, */
+/*   {"", "", 0.0, EndRow}, */
+/*   {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1}, */
+/*   {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1}, */
+/*  */
+/*   [> end of layout <] */
+/*   {"", "", 0.0, Last}, */
+/* }; */
 
 static struct key keys_cyrillic[] = {
   {"1", "!", 1.0, Code, KEY_1},
@@ -1060,195 +1074,195 @@ static struct key keys_cyrillic[] = {
   {"", "", 0.0, Last},
 };
 
-static struct key keys_arabic[] = {
-  {"١", "!", 1.0, Code, KEY_1},
-  {"٢", "@", 1.0, Code, KEY_2},
-  {"٣", "#", 1.0, Code, KEY_3},
-  {"٤", ";", 1.0, Code, KEY_4},
-  {"٥", "%", 1.0, Code, KEY_5},
-  {"٦", ":", 1.0, Code, KEY_6},
-  {"٧", "&", 1.0, Code, KEY_7},
-  {"٨", "*", 1.0, Code, KEY_8},
-  {"٩", "(", 1.0, Code, KEY_9, &layouts[ComposeBracket]},
-  {"٠", ")", 1.0, Code, KEY_0, &layouts[ComposeBracket]},
-  {"", "", 0.0, EndRow},
+/* static struct key keys_arabic[] = { */
+/*   {"١", "!", 1.0, Code, KEY_1}, */
+/*   {"٢", "@", 1.0, Code, KEY_2}, */
+/*   {"٣", "#", 1.0, Code, KEY_3}, */
+/*   {"٤", ";", 1.0, Code, KEY_4}, */
+/*   {"٥", "%", 1.0, Code, KEY_5}, */
+/*   {"٦", ":", 1.0, Code, KEY_6}, */
+/*   {"٧", "&", 1.0, Code, KEY_7}, */
+/*   {"٨", "*", 1.0, Code, KEY_8}, */
+/*   {"٩", "(", 1.0, Code, KEY_9, &layouts[ComposeBracket]}, */
+/*   {"٠", ")", 1.0, Code, KEY_0, &layouts[ComposeBracket]}, */
+/*   {"", "", 0.0, EndRow}, */
 
-  {"ض", "ـَ", 1.0, Code, KEY_Q, &layouts[Emoji]},
-  {"ص", "ـً", 1.0, Code, KEY_W},
-  {"ث", "ـُ", 1.0, Code, KEY_E},
-  {"ق", "ـٌ", 1.0, Code, KEY_R},
-  {"ف", "ﻹ", 1.0, Code, KEY_T},
-  {"غ", "إ", 1.0, Code, KEY_Y},
-  {"ع", "`", 1.0, Code, KEY_U},
-  {"ه", "", 1.0, Code, KEY_I},
-  {"خ", ";", 1.0, Code, KEY_O},
-  {"ح", "", 1.0, Code, KEY_P},
-  {"ج", "<", 1.0, Code, KEY_LEFTBRACE},
-  {"", "", 0.0, EndRow},
+/*   {"ض", "ـَ", 1.0, Code, KEY_Q, &layouts[Emoji]}, */
+/*   {"ص", "ـً", 1.0, Code, KEY_W}, */
+/*   {"ث", "ـُ", 1.0, Code, KEY_E}, */
+/*   {"ق", "ـٌ", 1.0, Code, KEY_R}, */
+/*   {"ف", "ﻹ", 1.0, Code, KEY_T}, */
+/*   {"غ", "إ", 1.0, Code, KEY_Y}, */
+/*   {"ع", "`", 1.0, Code, KEY_U}, */
+/*   {"ه", "", 1.0, Code, KEY_I}, */
+/*   {"خ", ";", 1.0, Code, KEY_O}, */
+/*   {"ح", "", 1.0, Code, KEY_P}, */
+/*   {"ج", "<", 1.0, Code, KEY_LEFTBRACE}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"ش", "ـِ", 1.0, Code, KEY_A}, */
+/*   {"س", "ـٍ", 1.0, Code, KEY_S}, */
+/*   {"ي", "]", 1.0, Code, KEY_D}, */
+/*   {"ب", "[", 1.0, Code, KEY_F}, */
+/*   {"ل", "ﻷ", 1.0, Code, KEY_G}, */
+/*   {"ا", "أ", 1.0, Code, KEY_H}, */
+/*   {"ت", "ـ", 1.0, Code, KEY_J}, */
+/*   {"ن", "،", 1.0, Code, KEY_K}, */
+/*   {"م", "/", 1.0, Code, KEY_L}, */
+/*   {"ك", ":", 1.0, Code, KEY_SEMICOLON}, */
+/*   {"ط", "\"", 1.0, Code, KEY_APOSTROPHE}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"ذ", "~", 1.0, Code, KEY_Z}, */
+/*   {"ء", "ـْ", 1.0, Code, KEY_X}, */
+/*   {"ؤ", "}", 1.0, Code, KEY_C}, */
+/*   {"ر", "{", 1.0, Code, KEY_V}, */
+/*   {"ى", "ﻵ", 1.0, Code, KEY_B}, */
+/*   {"ة", "'", 1.0, Code, KEY_N}, */
+/*   {"و", ",", 1.0, Code, KEY_M}, */
+/*   {"ز", "؟", 1.0, Code, KEY_COMMA}, */
+/*   {"ظ", ".", 1.0, Code, KEY_DOT}, */
+/*   {"د", ">", 1.0, Code, KEY_RIGHTBRACE}, */
+/*   {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE, .scheme = 1}, */
+/*  */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1}, */
+/*   {"⇧", "⇫", 1.0, Mod, Shift, .scheme = 1}, */
+/*   {"Cmp", "Cmp", 1.0, Compose, .scheme = 1}, */
+/*   {"", "Tab", 5.0, Code, KEY_SPACE}, */
+/*   {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1}, */
+/*  */
+/*   [> end of layout <] */
+/*   {"", "", 0.0, Last}, */
+/* }; */
 
-  {"ش", "ـِ", 1.0, Code, KEY_A},
-  {"س", "ـٍ", 1.0, Code, KEY_S},
-  {"ي", "]", 1.0, Code, KEY_D},
-  {"ب", "[", 1.0, Code, KEY_F},
-  {"ل", "ﻷ", 1.0, Code, KEY_G},
-  {"ا", "أ", 1.0, Code, KEY_H},
-  {"ت", "ـ", 1.0, Code, KEY_J},
-  {"ن", "،", 1.0, Code, KEY_K},
-  {"م", "/", 1.0, Code, KEY_L},
-  {"ك", ":", 1.0, Code, KEY_SEMICOLON},
-  {"ط", "\"", 1.0, Code, KEY_APOSTROPHE},
-  {"", "", 0.0, EndRow},
+/* static struct key keys_georgian[] = { */
+/*   {"1", "!", 1.0, Code, KEY_1}, */
+/*   {"2", "@", 1.0, Code, KEY_2}, */
+/*   {"3", "#", 1.0, Code, KEY_3}, */
+/*   {"4", ";", 1.0, Code, KEY_4}, */
+/*   {"5", "%", 1.0, Code, KEY_5}, */
+/*   {"6", ":", 1.0, Code, KEY_6}, */
+/*   {"7", "&", 1.0, Code, KEY_7}, */
+/*   {"8", "*", 1.0, Code, KEY_8}, */
+/*   {"9", "(", 1.0, Code, KEY_9, &layouts[ComposeBracket]}, */
+/*   {"0", ")", 1.0, Code, KEY_0, &layouts[ComposeBracket]}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"ქ", "Q", 1.0, Code, KEY_Q}, */
+/*   {"წ", "ჭ", 1.0, Code, KEY_W}, */
+/*   {"ე", "E", 1.0, Code, KEY_E}, */
+/*   {"რ", "ღ", 1.0, Code, KEY_R}, */
+/*   {"ტ", "თ", 1.0, Code, KEY_T}, */
+/*   {"ყ", "Y", 1.0, Code, KEY_Y}, */
+/*   {"უ", "U", 1.0, Code, KEY_U}, */
+/*   {"ი", "I", 1.0, Code, KEY_I}, */
+/*   {"ო", "O", 1.0, Code, KEY_O}, */
+/*   {"პ", "P", 1.0, Code, KEY_P}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"ა", "A", 1.0, Code, KEY_A}, */
+/*   {"ს", "შ", 1.0, Code, KEY_S}, */
+/*   {"დ", "D", 1.0, Code, KEY_D}, */
+/*   {"ფ", "F", 1.0, Code, KEY_F}, */
+/*   {"გ", "G", 1.0, Code, KEY_G}, */
+/*   {"ჰ", "H", 1.0, Code, KEY_H}, */
+/*   {"ჯ", "ჟ", 1.0, Code, KEY_J}, */
+/*   {"კ", "K", 1.0, Code, KEY_K}, */
+/*   {"ლ", "L", 1.0, Code, KEY_L}, */
+/*   {";", ":", 1.0, Code, KEY_SEMICOLON, &layouts[ComposePunctuation]}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"ზ", "ძ", 1.0, Code, KEY_Z}, */
+/*   {"ხ", "X", 1.0, Code, KEY_X}, */
+/*   {"ც", "ჩ", 1.0, Code, KEY_C}, */
+/*   {"ვ", "V", 1.0, Code, KEY_V}, */
+/*   {"ბ", "B", 1.0, Code, KEY_B}, */
+/*   {"ნ", "N", 1.0, Code, KEY_N}, */
+/*   {"მ", "M", 1.0, Code, KEY_M}, */
+/*   {",", "<", 1.0, Code, KEY_COMMA, &layouts[ComposeMath]}, */
+/*   {".", ">", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]}, */
+/*   {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE, .scheme = 1}, */
+/*  */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1}, */
+/*   {"⇧", "⇫", 1.0, Mod, Shift, .scheme = 1}, */
+/*   {"Cmp", "Cmp", 1.0, Compose, .scheme = 1}, */
+/*   {"", "Tab", 5.0, Code, KEY_SPACE}, */
+/*   {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1}, */
+/*  */
+/*   [> end of layout <] */
+/*   {"", "", 0.0, Last}, */
+/* }; */
 
-  {"ذ", "~", 1.0, Code, KEY_Z},
-  {"ء", "ـْ", 1.0, Code, KEY_X},
-  {"ؤ", "}", 1.0, Code, KEY_C},
-  {"ر", "{", 1.0, Code, KEY_V},
-  {"ى", "ﻵ", 1.0, Code, KEY_B},
-  {"ة", "'", 1.0, Code, KEY_N},
-  {"و", ",", 1.0, Code, KEY_M},
-  {"ز", "؟", 1.0, Code, KEY_COMMA},
-  {"ظ", ".", 1.0, Code, KEY_DOT},
-  {"د", ">", 1.0, Code, KEY_RIGHTBRACE},
-  {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE, .scheme = 1},
-
-  {"", "", 0.0, EndRow},
-
-  {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1},
-  {"⇧", "⇫", 1.0, Mod, Shift, .scheme = 1},
-  {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
-  {"", "Tab", 5.0, Code, KEY_SPACE},
-  {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1},
-
-  /* end of layout */
-  {"", "", 0.0, Last},
-};
-
-static struct key keys_georgian[] = {
-  {"1", "!", 1.0, Code, KEY_1},
-  {"2", "@", 1.0, Code, KEY_2},
-  {"3", "#", 1.0, Code, KEY_3},
-  {"4", ";", 1.0, Code, KEY_4},
-  {"5", "%", 1.0, Code, KEY_5},
-  {"6", ":", 1.0, Code, KEY_6},
-  {"7", "&", 1.0, Code, KEY_7},
-  {"8", "*", 1.0, Code, KEY_8},
-  {"9", "(", 1.0, Code, KEY_9, &layouts[ComposeBracket]},
-  {"0", ")", 1.0, Code, KEY_0, &layouts[ComposeBracket]},
-  {"", "", 0.0, EndRow},
-
-  {"ქ", "Q", 1.0, Code, KEY_Q},
-  {"წ", "ჭ", 1.0, Code, KEY_W},
-  {"ე", "E", 1.0, Code, KEY_E},
-  {"რ", "ღ", 1.0, Code, KEY_R},
-  {"ტ", "თ", 1.0, Code, KEY_T},
-  {"ყ", "Y", 1.0, Code, KEY_Y},
-  {"უ", "U", 1.0, Code, KEY_U},
-  {"ი", "I", 1.0, Code, KEY_I},
-  {"ო", "O", 1.0, Code, KEY_O},
-  {"პ", "P", 1.0, Code, KEY_P},
-  {"", "", 0.0, EndRow},
-
-  {"ა", "A", 1.0, Code, KEY_A},
-  {"ს", "შ", 1.0, Code, KEY_S},
-  {"დ", "D", 1.0, Code, KEY_D},
-  {"ფ", "F", 1.0, Code, KEY_F},
-  {"გ", "G", 1.0, Code, KEY_G},
-  {"ჰ", "H", 1.0, Code, KEY_H},
-  {"ჯ", "ჟ", 1.0, Code, KEY_J},
-  {"კ", "K", 1.0, Code, KEY_K},
-  {"ლ", "L", 1.0, Code, KEY_L},
-  {";", ":", 1.0, Code, KEY_SEMICOLON, &layouts[ComposePunctuation]},
-  {"", "", 0.0, EndRow},
-
-  {"ზ", "ძ", 1.0, Code, KEY_Z},
-  {"ხ", "X", 1.0, Code, KEY_X},
-  {"ც", "ჩ", 1.0, Code, KEY_C},
-  {"ვ", "V", 1.0, Code, KEY_V},
-  {"ბ", "B", 1.0, Code, KEY_B},
-  {"ნ", "N", 1.0, Code, KEY_N},
-  {"მ", "M", 1.0, Code, KEY_M},
-  {",", "<", 1.0, Code, KEY_COMMA, &layouts[ComposeMath]},
-  {".", ">", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]},
-  {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE, .scheme = 1},
-
-  {"", "", 0.0, EndRow},
-
-  {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1},
-  {"⇧", "⇫", 1.0, Mod, Shift, .scheme = 1},
-  {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
-  {"", "Tab", 5.0, Code, KEY_SPACE},
-  {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1},
-
-  /* end of layout */
-  {"", "", 0.0, Last},
-};
-
-static struct key keys_persian[] = {
-  {"۱", "|", 1.0, Code, KEY_1},
-  {"۲", "٬", 1.0, Code, KEY_2},
-  {"۳", "#", 1.0, Code, KEY_3},
-  {"۴", "﷼", 1.0, Code, KEY_4},
-  {"۵", "٪", 1.0, Code, KEY_5},
-  {"۶", "×", 1.0, Code, KEY_6},
-  {"۷", "/", 1.0, Code, KEY_7},
-  {"۸", "*", 1.0, Code, KEY_8},
-  {"۹", ")", 1.0, Code, KEY_9, &layouts[ComposeBracket]},
-  {"۰", "(", 1.0, Code, KEY_0, &layouts[ComposeBracket]},
-  {"-", "_", 1.0, Code, KEY_MINUS, &layouts[ComposeMath]},
-  {"=", "+", 1.0, Code, KEY_EQUAL, &layouts[ComposeMath]},
-  {"", "", 0.0, EndRow},
-
-  {"ض", "ﹿ", 1.0, Code, KEY_Q},
-  {"ص", "ـٌ", 1.0, Code, KEY_W},
-  {"ث", "ـٍ", 1.0, Code, KEY_E},
-  {"ق", "ـً", 1.0, Code, KEY_R},
-  {"ف", "ـُ", 1.0, Code, KEY_T},
-  {"غ", "ـِ", 1.0, Code, KEY_Y},
-  {"ع", "ـَ", 1.0, Code, KEY_U},
-  {"ه", "ﹽ", 1.0, Code, KEY_I},
-  {"خ", "]", 1.0, Code, KEY_O},
-  {"ح", "[", 1.0, Code, KEY_P},
-  {"ج", "}", 1.0, Code, KEY_LEFTBRACE},
-  {"چ", "{", 1.0, Code, KEY_RIGHTBRACE},
-  {"", "", 0.0, EndRow},
-
-  {"ش", "ؤ", 1.0, Code, KEY_A},
-  {"س", "ئ", 1.0, Code, KEY_S},
-  {"ی", "ي", 1.0, Code, KEY_D},
-  {"ب", "إ", 1.0, Code, KEY_F},
-  {"ل", "أ", 1.0, Code, KEY_G},
-  {"ا", "آ", 1.0, Code, KEY_H},
-  {"ت", "ة", 1.0, Code, KEY_J},
-  {"ن", "»", 1.0, Code, KEY_K},
-  {"م", "«", 1.0, Code, KEY_L},
-  {"ک", ":", 1.0, Code, KEY_SEMICOLON},
-  {"گ", "؛", 1.0, Code, KEY_APOSTROPHE},
-  {"", "", 0.0, EndRow},
-
-  {"⇧", "⇫", 1.5, Mod, Shift, .scheme = 1},
-  {"ظ", "ك", 1.0, Code, KEY_Z},
-  {"ط", "ـٓ", 1.0, Code, KEY_X},
-  {"ژ", ">", 1.0, Code, KEY_BACKSLASH},
-  {"ز", "<", 1.0, Code, KEY_C},
-  {"ر", "ـٰ", 1.0, Code, KEY_V},
-  {"ذ", "⇑", 1.0, Code, KEY_B},
-  {"د", "ـٔ", 1.0, Code, KEY_N},
-  {"پ", "ء", 1.0, Code, KEY_M},
-  {"و", "\\", 1.0, Code, KEY_COMMA},
-  {"⌫", "⌫", 1.5, Code, KEY_BACKSPACE, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1},
-  {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
-  {".", "،", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]},
-  {"", "Tab", 4.0, Code, KEY_SPACE},
-  {"⥣", "↥", 1.0, Code, KEY_GRAVE},
-  {"؟", "!", 1.0, Code, KEY_SLASH, &layouts[ComposePunctuation]},
-  {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1},
-
-  /* end of layout */
-  {"", "", 0.0, Last},
-};
+/* static struct key keys_persian[] = { */
+/*   {"۱", "|", 1.0, Code, KEY_1}, */
+/*   {"۲", "٬", 1.0, Code, KEY_2}, */
+/*   {"۳", "#", 1.0, Code, KEY_3}, */
+/*   {"۴", "﷼", 1.0, Code, KEY_4}, */
+/*   {"۵", "٪", 1.0, Code, KEY_5}, */
+/*   {"۶", "×", 1.0, Code, KEY_6}, */
+/*   {"۷", "/", 1.0, Code, KEY_7}, */
+/*   {"۸", "*", 1.0, Code, KEY_8}, */
+/*   {"۹", ")", 1.0, Code, KEY_9, &layouts[ComposeBracket]}, */
+/*   {"۰", "(", 1.0, Code, KEY_0, &layouts[ComposeBracket]}, */
+/*   {"-", "_", 1.0, Code, KEY_MINUS, &layouts[ComposeMath]}, */
+/*   {"=", "+", 1.0, Code, KEY_EQUAL, &layouts[ComposeMath]}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"ض", "ﹿ", 1.0, Code, KEY_Q}, */
+/*   {"ص", "ـٌ", 1.0, Code, KEY_W}, */
+/*   {"ث", "ـٍ", 1.0, Code, KEY_E}, */
+/*   {"ق", "ـً", 1.0, Code, KEY_R}, */
+/*   {"ف", "ـُ", 1.0, Code, KEY_T}, */
+/*   {"غ", "ـِ", 1.0, Code, KEY_Y}, */
+/*   {"ع", "ـَ", 1.0, Code, KEY_U}, */
+/*   {"ه", "ﹽ", 1.0, Code, KEY_I}, */
+/*   {"خ", "]", 1.0, Code, KEY_O}, */
+/*   {"ح", "[", 1.0, Code, KEY_P}, */
+/*   {"ج", "}", 1.0, Code, KEY_LEFTBRACE}, */
+/*   {"چ", "{", 1.0, Code, KEY_RIGHTBRACE}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"ش", "ؤ", 1.0, Code, KEY_A}, */
+/*   {"س", "ئ", 1.0, Code, KEY_S}, */
+/*   {"ی", "ي", 1.0, Code, KEY_D}, */
+/*   {"ب", "إ", 1.0, Code, KEY_F}, */
+/*   {"ل", "أ", 1.0, Code, KEY_G}, */
+/*   {"ا", "آ", 1.0, Code, KEY_H}, */
+/*   {"ت", "ة", 1.0, Code, KEY_J}, */
+/*   {"ن", "»", 1.0, Code, KEY_K}, */
+/*   {"م", "«", 1.0, Code, KEY_L}, */
+/*   {"ک", ":", 1.0, Code, KEY_SEMICOLON}, */
+/*   {"گ", "؛", 1.0, Code, KEY_APOSTROPHE}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⇧", "⇫", 1.5, Mod, Shift, .scheme = 1}, */
+/*   {"ظ", "ك", 1.0, Code, KEY_Z}, */
+/*   {"ط", "ـٓ", 1.0, Code, KEY_X}, */
+/*   {"ژ", ">", 1.0, Code, KEY_BACKSLASH}, */
+/*   {"ز", "<", 1.0, Code, KEY_C}, */
+/*   {"ر", "ـٰ", 1.0, Code, KEY_V}, */
+/*   {"ذ", "⇑", 1.0, Code, KEY_B}, */
+/*   {"د", "ـٔ", 1.0, Code, KEY_N}, */
+/*   {"پ", "ء", 1.0, Code, KEY_M}, */
+/*   {"و", "\\", 1.0, Code, KEY_COMMA}, */
+/*   {"⌫", "⌫", 1.5, Code, KEY_BACKSPACE, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1}, */
+/*   {"Cmp", "Cmp", 1.0, Compose, .scheme = 1}, */
+/*   {".", "،", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]}, */
+/*   {"", "Tab", 4.0, Code, KEY_SPACE}, */
+/*   {"⥣", "↥", 1.0, Code, KEY_GRAVE}, */
+/*   {"؟", "!", 1.0, Code, KEY_SLASH, &layouts[ComposePunctuation]}, */
+/*   {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1}, */
+/*  */
+/*   [> end of layout <] */
+/*   {"", "", 0.0, Last}, */
+/* }; */
 
 static struct key keys_greek[] = {
   {"1", "!", 1.0, Code, KEY_1},
@@ -1311,55 +1325,55 @@ static struct key keys_greek[] = {
   {"", "", 0.0, Last},
 };
 
-static struct key keys_hebrew[] = {
-  {"/", "/", 1.0, Code, KEY_Q},
-  {"'", "'", 1.0, Code, KEY_W, &layouts[ComposeBracket]},
-  {"ק", "ק", 1.0, Code, KEY_E},
-  {"ר", "ר", 1.0, Code, KEY_R},
-  {"א", "א", 1.0, Code, KEY_T},
-  {"ט", "ט", 1.0, Code, KEY_Y},
-  {"ו", "ו", 1.0, Code, KEY_U},
-  {"ן", "ן", 1.0, Code, KEY_I},
-  {"ם", "ם", 1.0, Code, KEY_O},
-  {"פ", "פ", 1.0, Code, KEY_P},
-  {"", "", 0.0, EndRow},
-
-  {"ש", "ש", 1.0, Code, KEY_A},
-  {"ד", "ד", 1.0, Code, KEY_S},
-  {"ג", "ג", 1.0, Code, KEY_D},
-  {"כ", "כ", 1.0, Code, KEY_F},
-  {"ע", "ע", 1.0, Code, KEY_G},
-  {"י", "י", 1.0, Code, KEY_H},
-  {"ח", "ח", 1.0, Code, KEY_J},
-  {"ל", "ל", 1.0, Code, KEY_K},
-  {"ך", "ך", 1.0, Code, KEY_L},
-  {"ף", "ף", 1.0, Code, KEY_SEMICOLON},
-  {"", "", 0.0, EndRow},
-
-  {"ז", "ז", 1.0, Code, KEY_Z},
-  {"ס", "ס", 1.0, Code, KEY_X},
-  {"ב", "ב", 1.0, Code, KEY_C},
-  {"ה", "ה", 1.0, Code, KEY_V},
-  {"נ", "נ", 1.0, Code, KEY_B},
-  {"מ", "מ", 1.0, Code, KEY_N},
-  {"צ", "צ", 1.0, Code, KEY_M},
-  {"ת", "ת", 1.0, Code, KEY_COMMA},
-  {"ץ", "ץ", 1.0, Code, KEY_DOT},
-  {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE, .scheme = 1},
-
-  {"", "", 0.0, EndRow},
-
-  {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1},
-  {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
-  {",", "\"", 1.0, Code, KEY_APOSTROPHE, &layouts[ComposeMath]},
-  {"", "Tab", 3.5, Code, KEY_SPACE},
-  {".", "?", 1.0, Code, KEY_SLASH, &layouts[ComposePunctuation]},
-  {"?", "?", 1.0, Code, KEY_SLASH, &layouts[ComposePunctuation], Shift},
-  {"Enter", "Enter", 1.5, Code, KEY_ENTER, .scheme = 1},
-
-  /* end of layout */
-  {"", "", 0.0, Last},
-};
+/* static struct key keys_hebrew[] = { */
+/*   {"/", "/", 1.0, Code, KEY_Q}, */
+/*   {"'", "'", 1.0, Code, KEY_W, &layouts[ComposeBracket]}, */
+/*   {"ק", "ק", 1.0, Code, KEY_E}, */
+/*   {"ר", "ר", 1.0, Code, KEY_R}, */
+/*   {"א", "א", 1.0, Code, KEY_T}, */
+/*   {"ט", "ט", 1.0, Code, KEY_Y}, */
+/*   {"ו", "ו", 1.0, Code, KEY_U}, */
+/*   {"ן", "ן", 1.0, Code, KEY_I}, */
+/*   {"ם", "ם", 1.0, Code, KEY_O}, */
+/*   {"פ", "פ", 1.0, Code, KEY_P}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"ש", "ש", 1.0, Code, KEY_A}, */
+/*   {"ד", "ד", 1.0, Code, KEY_S}, */
+/*   {"ג", "ג", 1.0, Code, KEY_D}, */
+/*   {"כ", "כ", 1.0, Code, KEY_F}, */
+/*   {"ע", "ע", 1.0, Code, KEY_G}, */
+/*   {"י", "י", 1.0, Code, KEY_H}, */
+/*   {"ח", "ח", 1.0, Code, KEY_J}, */
+/*   {"ל", "ל", 1.0, Code, KEY_K}, */
+/*   {"ך", "ך", 1.0, Code, KEY_L}, */
+/*   {"ף", "ף", 1.0, Code, KEY_SEMICOLON}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"ז", "ז", 1.0, Code, KEY_Z}, */
+/*   {"ס", "ס", 1.0, Code, KEY_X}, */
+/*   {"ב", "ב", 1.0, Code, KEY_C}, */
+/*   {"ה", "ה", 1.0, Code, KEY_V}, */
+/*   {"נ", "נ", 1.0, Code, KEY_B}, */
+/*   {"מ", "מ", 1.0, Code, KEY_N}, */
+/*   {"צ", "צ", 1.0, Code, KEY_M}, */
+/*   {"ת", "ת", 1.0, Code, KEY_COMMA}, */
+/*   {"ץ", "ץ", 1.0, Code, KEY_DOT}, */
+/*   {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE, .scheme = 1}, */
+/*  */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1}, */
+/*   {"Cmp", "Cmp", 1.0, Compose, .scheme = 1}, */
+/*   {",", "\"", 1.0, Code, KEY_APOSTROPHE, &layouts[ComposeMath]}, */
+/*   {"", "Tab", 3.5, Code, KEY_SPACE}, */
+/*   {".", "?", 1.0, Code, KEY_SLASH, &layouts[ComposePunctuation]}, */
+/*   {"?", "?", 1.0, Code, KEY_SLASH, &layouts[ComposePunctuation], Shift}, */
+/*   {"Enter", "Enter", 1.5, Code, KEY_ENTER, .scheme = 1}, */
+/*  */
+/*   [> end of layout <] */
+/*   {"", "", 0.0, Last}, */
+/* }; */
 
 static struct key keys_compose_a[] = {
   {"à", "À", 1.0, Copy, 0x00E0, 0, 0x00C0},
@@ -1543,170 +1557,170 @@ static struct key keys_emoji[] = {
   {"", "", 0.0, Last},
 };
 
-static struct key keys_nav[] = {
-  {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1},
-  {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE, .scheme = 1},
-  {"↑", "↑", 1.0, Code, KEY_UP, .scheme = 1},
-  {"⇈", "⇈", 1.0, Code, KEY_PAGEUP, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"q", "q", 1.0, Code, KEY_Q, .scheme = 1},
-  {"←", "←", 1.0, Code, KEY_LEFT, .scheme = 1},
-  {"Enter", "Enter", 1.0, Code, KEY_ENTER, .scheme = 1},
-  {"→", "→", 1.0, Code, KEY_RIGHT, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1},
-  {"", "↹", 1.0, Code, KEY_SPACE, .scheme = 1},
-  {"↓", "↓", 1.0, Code, KEY_DOWN, .scheme = 1},
-  {"⇊", "⇊", 1.0, Code, KEY_PAGEDOWN, .scheme = 1},
-  {"", "", 0.0, Last},
-};
+/* static struct key keys_nav[] = { */
+/*   {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1}, */
+/*   {"⌫", "⌫", 1.0, Code, KEY_BACKSPACE, .scheme = 1}, */
+/*   {"↑", "↑", 1.0, Code, KEY_UP, .scheme = 1}, */
+/*   {"⇈", "⇈", 1.0, Code, KEY_PAGEUP, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"q", "q", 1.0, Code, KEY_Q, .scheme = 1}, */
+/*   {"←", "←", 1.0, Code, KEY_LEFT, .scheme = 1}, */
+/*   {"Enter", "Enter", 1.0, Code, KEY_ENTER, .scheme = 1}, */
+/*   {"→", "→", 1.0, Code, KEY_RIGHT, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1}, */
+/*   {"", "↹", 1.0, Code, KEY_SPACE, .scheme = 1}, */
+/*   {"↓", "↓", 1.0, Code, KEY_DOWN, .scheme = 1}, */
+/*   {"⇊", "⇊", 1.0, Code, KEY_PAGEDOWN, .scheme = 1}, */
+/*   {"", "", 0.0, Last}, */
+/* }; */
 
 static struct key keys_index[] = {
   {"Complete", "Complete", 1.0, Layout, 0, &layouts[Complete], .scheme = 1},
-  {"Full", "Full", 0.75, Layout, 0, &layouts[Full], .scheme = 1},
-  {"Wide", "Wide", 0.75, Layout, 0, &layouts[Full]},
-  {"Landscape", "Landscape", 1.25, Layout, 0,  &layouts[Landscape], .scheme = 1},
-  {"Simple", "Simple", 0.75, Layout, 0, &layouts[Simple], .scheme = 1},
-  {"Dial", "Dial", 0.50, Layout, 0, &layouts[Dialer]},
+  /* {"Full", "Full", 0.75, Layout, 0, &layouts[Full], .scheme = 1}, */
+  /* {"Wide", "Wide", 0.75, Layout, 0, &layouts[Full]}, */
+  /* {"Landscape", "Landscape", 1.25, Layout, 0,  &layouts[Landscape], .scheme = 1}, */
+  /* {"Simple", "Simple", 0.75, Layout, 0, &layouts[Simple], .scheme = 1}, */
+  /* {"Dial", "Dial", 0.50, Layout, 0, &layouts[Dialer]}, */
   {"", "", 0.0, EndRow},
 
-  {"Special", "Special", 1.5, Layout, 0, &layouts[Special], .scheme = 1},
-  {"LandSc", "LandSc", 1.0, Layout, 0, &layouts[LandscapeSpecial]},
-  {"Pad", "Pad", 1.0, Layout, 0, &layouts[SpecialPad]},
-  {"Nav", "Nav", 1.0, Layout, 0, &layouts[Nav], .scheme = 1},
-  {"123", "123", 1.0, Layout, 0, &layouts[Dialer], .scheme = 1},
+  /* {"Special", "Special", 1.5, Layout, 0, &layouts[Special], .scheme = 1}, */
+  /* {"LandSc", "LandSc", 1.0, Layout, 0, &layouts[LandscapeSpecial]}, */
+  /* {"Pad", "Pad", 1.0, Layout, 0, &layouts[SpecialPad]}, */
+  /* {"Nav", "Nav", 1.0, Layout, 0, &layouts[Nav], .scheme = 1}, */
+  /* {"123", "123", 1.0, Layout, 0, &layouts[Dialer], .scheme = 1}, */
   {"🙂", "🙂", 1.0, Layout, 0, &layouts[Emoji], .scheme = 1},
   {"", "", 0.0, EndRow},
 
   {"Абв", "Абв", 1.0, Layout, 0, &layouts[Cyrillic], .scheme = 1},
   {"αβγ", "αβγ", 1.0, Layout, 0, &layouts[Greek], .scheme = 1},
-  {"ابج", "ابج", 1.0, Layout, 0, &layouts[Arabic], .scheme = 1},
-  {"فر", "فر", 1.0, Layout, 0, &layouts[Persian], .scheme = 1},
-  {"აბგ", "აბგ", 1.0, Layout, 0, &layouts[Georgian], .scheme = 1},
-  {"א", "א", 1.0, Layout, 0, &layouts[Hebrew], .scheme = 1},
+  /* {"ابج", "ابج", 1.0, Layout, 0, &layouts[Arabic], .scheme = 1}, */
+  /* {"فر", "فر", 1.0, Layout, 0, &layouts[Persian], .scheme = 1}, */
+  /* {"აბგ", "აბგ", 1.0, Layout, 0, &layouts[Georgian], .scheme = 1}, */
+  /* {"א", "א", 1.0, Layout, 0, &layouts[Hebrew], .scheme = 1}, */
   {"", "", 0.0, Last},
 };
 
-static struct key keys_landscape[] = {
-  {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1},
-  {"", "", 0.5, Pad, .scheme = 1},
-  {"q", "Q", 1.0, Code, KEY_Q, &layouts[Emoji]},
-  {"w", "W", 1.0, Code, KEY_W, &layouts[ComposeW]},
-  {"e", "E", 1.0, Code, KEY_E, &layouts[ComposeE]},
-  {"r", "R", 1.0, Code, KEY_R, &layouts[ComposeR]},
-  {"t", "T", 1.0, Code, KEY_T, &layouts[ComposeT]},
-  {"y", "Y", 1.0, Code, KEY_Y, &layouts[ComposeY]},
-  {"u", "U", 1.0, Code, KEY_U, &layouts[ComposeU]},
-  {"i", "I", 1.0, Code, KEY_I, &layouts[ComposeI]},
-  {"o", "O", 1.0, Code, KEY_O, &layouts[ComposeO]},
-  {"p", "P", 1.0, Code, KEY_P, &layouts[ComposeP]},
-  {"", "", 0.5, Pad, .scheme = 1},
-  {"Tab", "Ins", 1.0, Code, KEY_TAB, .shift_code = KEY_INSERT, .scheme = 1},
-  {"", "", 0.0, EndRow},
+/* static struct key keys_landscape[] = { */
+/*   {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1}, */
+/*   {"", "", 0.5, Pad, .scheme = 1}, */
+/*   {"q", "Q", 1.0, Code, KEY_Q, &layouts[Emoji]}, */
+/*   {"w", "W", 1.0, Code, KEY_W, &layouts[ComposeW]}, */
+/*   {"e", "E", 1.0, Code, KEY_E, &layouts[ComposeE]}, */
+/*   {"r", "R", 1.0, Code, KEY_R, &layouts[ComposeR]}, */
+/*   {"t", "T", 1.0, Code, KEY_T, &layouts[ComposeT]}, */
+/*   {"y", "Y", 1.0, Code, KEY_Y, &layouts[ComposeY]}, */
+/*   {"u", "U", 1.0, Code, KEY_U, &layouts[ComposeU]}, */
+/*   {"i", "I", 1.0, Code, KEY_I, &layouts[ComposeI]}, */
+/*   {"o", "O", 1.0, Code, KEY_O, &layouts[ComposeO]}, */
+/*   {"p", "P", 1.0, Code, KEY_P, &layouts[ComposeP]}, */
+/*   {"", "", 0.5, Pad, .scheme = 1}, */
+/*   {"Tab", "Ins", 1.0, Code, KEY_TAB, .shift_code = KEY_INSERT, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"↑", "↑", 0.75, Code, KEY_UP, .scheme = 1}, */
+/*   {"↓", "↓", 0.75, Code, KEY_DOWN, .scheme = 1}, */
+/*   {"", "", 0.5, Pad, .scheme = 1}, */
+/*   {"a", "A", 1.0, Code, KEY_A, &layouts[ComposeA]}, */
+/*   {"s", "S", 1.0, Code, KEY_S, &layouts[ComposeS]}, */
+/*   {"d", "D", 1.0, Code, KEY_D, &layouts[ComposeD]}, */
+/*   {"f", "F", 1.0, Code, KEY_F, &layouts[ComposeF]}, */
+/*   {"g", "G", 1.0, Code, KEY_G, &layouts[ComposeG]}, */
+/*   {"h", "H", 1.0, Code, KEY_H, &layouts[ComposeH]}, */
+/*   {"j", "J", 1.0, Code, KEY_J, &layouts[ComposeJ]}, */
+/*   {"k", "K", 1.0, Code, KEY_K, &layouts[ComposeK]}, */
+/*   {"l", "L", 1.0, Code, KEY_L, &layouts[ComposeL]}, */
+/*   {"'", "\"", 1.0, Code, KEY_APOSTROPHE, &layouts[ComposeBracket]}, */
+/*   {"/", ">", 1.0, Code, KEY_SLASH}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"←", "←", 0.75, Code, KEY_LEFT, .scheme = 1}, */
+/*   {"→", "→", 0.75, Code, KEY_RIGHT, .scheme = 1}, */
+/*   {"⇧", "⇫", 1.5, Mod, Shift, .scheme = 1}, */
+/*   {"z", "Z", 1.0, Code, KEY_Z, &layouts[ComposeZ]}, */
+/*   {"x", "X", 1.0, Code, KEY_X, &layouts[ComposeX]}, */
+/*   {"c", "C", 1.0, Code, KEY_C, &layouts[ComposeC]}, */
+/*   {"v", "V", 1.0, Code, KEY_V, &layouts[ComposeV]}, */
+/*   {"b", "B", 1.0, Code, KEY_B, &layouts[ComposeB]}, */
+/*   {"n", "N", 1.0, Code, KEY_N, &layouts[ComposeN]}, */
+/*   {"m", "M", 1.0, Code, KEY_M, &layouts[ComposeM]}, */
+/*   {"", "", 0.5, Pad, .scheme = 1}, */
+/*   {"-", "_", 1.0, Code, KEY_MINUS, &layouts[ComposeBracket]}, */
+/*   {"⌫", "⌫", 1.5, Code, KEY_BACKSPACE, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1}, */
+/*   {"Cmp", "Cmp", 1.0, Compose, .scheme = 1}, */
+/*   {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1}, */
+/*   {",", "'", 1.0, Code, KEY_COMMA, &layouts[ComposeMath]}, */
+/*   {"", "Tab", 5.0, Code, KEY_SPACE}, */
+/*   {".", "?", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]}, */
+/*   {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1}, */
+/*  */
+/*   [> end of layout <] */
+/*   {"", "", 0.0, Last}, */
+/* }; */
 
-  {"↑", "↑", 0.75, Code, KEY_UP, .scheme = 1},
-  {"↓", "↓", 0.75, Code, KEY_DOWN, .scheme = 1},
-  {"", "", 0.5, Pad, .scheme = 1},
-  {"a", "A", 1.0, Code, KEY_A, &layouts[ComposeA]},
-  {"s", "S", 1.0, Code, KEY_S, &layouts[ComposeS]},
-  {"d", "D", 1.0, Code, KEY_D, &layouts[ComposeD]},
-  {"f", "F", 1.0, Code, KEY_F, &layouts[ComposeF]},
-  {"g", "G", 1.0, Code, KEY_G, &layouts[ComposeG]},
-  {"h", "H", 1.0, Code, KEY_H, &layouts[ComposeH]},
-  {"j", "J", 1.0, Code, KEY_J, &layouts[ComposeJ]},
-  {"k", "K", 1.0, Code, KEY_K, &layouts[ComposeK]},
-  {"l", "L", 1.0, Code, KEY_L, &layouts[ComposeL]},
-  {"'", "\"", 1.0, Code, KEY_APOSTROPHE, &layouts[ComposeBracket]},
-  {"/", ">", 1.0, Code, KEY_SLASH},
-  {"", "", 0.0, EndRow},
-
-  {"←", "←", 0.75, Code, KEY_LEFT, .scheme = 1},
-  {"→", "→", 0.75, Code, KEY_RIGHT, .scheme = 1},
-  {"⇧", "⇫", 1.5, Mod, Shift, .scheme = 1},
-  {"z", "Z", 1.0, Code, KEY_Z, &layouts[ComposeZ]},
-  {"x", "X", 1.0, Code, KEY_X, &layouts[ComposeX]},
-  {"c", "C", 1.0, Code, KEY_C, &layouts[ComposeC]},
-  {"v", "V", 1.0, Code, KEY_V, &layouts[ComposeV]},
-  {"b", "B", 1.0, Code, KEY_B, &layouts[ComposeB]},
-  {"n", "N", 1.0, Code, KEY_N, &layouts[ComposeN]},
-  {"m", "M", 1.0, Code, KEY_M, &layouts[ComposeM]},
-  {"", "", 0.5, Pad, .scheme = 1},
-  {"-", "_", 1.0, Code, KEY_MINUS, &layouts[ComposeBracket]},
-  {"⌫", "⌫", 1.5, Code, KEY_BACKSPACE, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1},
-  {"Cmp", "Cmp", 1.0, Compose, .scheme = 1},
-  {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1},
-  {",", "'", 1.0, Code, KEY_COMMA, &layouts[ComposeMath]},
-  {"", "Tab", 5.0, Code, KEY_SPACE},
-  {".", "?", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]},
-  {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1},
-
-  /* end of layout */
-  {"", "", 0.0, Last},
-};
-
-static struct key keys_landscape_special[] = {
-  {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1},
-  {"", "", 0.5, Pad, .scheme = 1},
-  {"1", "!", 1.0, Code, KEY_1},
-  {"2", "@", 1.0, Code, KEY_2},
-  {"3", "#", 1.0, Code, KEY_3},
-  {"4", "$", 1.0, Code, KEY_4},
-  {"5", "%", 1.0, Code, KEY_5},
-  {"6", "^", 1.0, Code, KEY_6},
-  {"7", "&", 1.0, Code, KEY_7},
-  {"8", "*", 1.0, Code, KEY_8},
-  {"9", "(", 1.0, Code, KEY_9, &layouts[ComposeBracket]},
-  {"0", ")", 1.0, Code, KEY_0, &layouts[ComposeBracket]},
-  {"", "", 0.5, Pad, .scheme = 1},
-  {"Tab", "Ins", 1.0, Code, KEY_TAB, .shift_code = KEY_INSERT, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"⇈", "⇈", 1.0, Code, KEY_PAGEUP, .scheme = 1},
-  {"⇊", "⇊", 1.0, Code, KEY_PAGEDOWN, .scheme = 1},
-  {"CpL", "CpL", 1.0, Mod, CapsLock, .scheme = 1},
-  {"🙂", "🙂", 1.0, Layout, 0, &layouts[Emoji]},
-  {"`", "~", 1.0, Code, KEY_GRAVE},
-  {"'", "\"", 1.0, Code, KEY_APOSTROPHE},
-  {"-", "_", 1.0, Code, KEY_MINUS},
-  {"=", "+", 1.0, Code, KEY_EQUAL},
-  {"[", "{", 1.0, Code, KEY_LEFTBRACE},
-  {"]", "}", 1.0, Code, KEY_RIGHTBRACE},
-  {"\\", "|", 1.0, Code, KEY_BACKSLASH},
-  {"/", ">", 1.0, Code, KEY_SLASH},
-  {"Del", "Del", 1.0, Code, KEY_DELETE, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"⇤", "⇤", 1.0, Code, KEY_HOME, .scheme = 1},
-  {"⇥", "⇥", 1.0, Code, KEY_END, .scheme = 1},
-  {"⇧", "⇫", 2.0, Mod, Shift, .scheme = 1},
-  {";", ":", 1.0, Code, KEY_SEMICOLON},
-  {"<", "«", 1.0, Code, KEY_COMMA, 0, AltGr},
-  {">", "»", 1.0, Code, KEY_DOT, 0, AltGr},
-  {"¡", "¿", 1.0, Code, KEY_MENU},
-  {",", "'", 1.0, Code, KEY_COMMA, &layouts[ComposeMath]},
-  {".", "?", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]},
-  {"/", ">", 1.0, Code, KEY_SLASH},
-  {"", "", 0.5, Pad, .scheme = 1},
-  {"⌫", "⌫", 1.5, Code, KEY_BACKSPACE, .scheme = 1},
-  {"", "", 0.0, EndRow},
-
-  {"Abc", "Abc", 1.0, BackLayer, .scheme = 1},
-  {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1},
-  {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1},
-  {"Sup", "Sup", 1.0, Mod, Super, .scheme = 1},
-  {"", "Tab", 5.0, Code, KEY_SPACE},
-  {"Alt", "Alt", 1.0, Mod, Alt, .scheme = 1},
-  {"AGr", "AGr", 1.0, Mod, AltGr, .scheme = 1},
-  {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1},
-
-  /* end of layout */
-  {"", "", 0.0, Last},
-};
+/* static struct key keys_landscape_special[] = { */
+/*   {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1}, */
+/*   {"", "", 0.5, Pad, .scheme = 1}, */
+/*   {"1", "!", 1.0, Code, KEY_1}, */
+/*   {"2", "@", 1.0, Code, KEY_2}, */
+/*   {"3", "#", 1.0, Code, KEY_3}, */
+/*   {"4", "$", 1.0, Code, KEY_4}, */
+/*   {"5", "%", 1.0, Code, KEY_5}, */
+/*   {"6", "^", 1.0, Code, KEY_6}, */
+/*   {"7", "&", 1.0, Code, KEY_7}, */
+/*   {"8", "*", 1.0, Code, KEY_8}, */
+/*   {"9", "(", 1.0, Code, KEY_9, &layouts[ComposeBracket]}, */
+/*   {"0", ")", 1.0, Code, KEY_0, &layouts[ComposeBracket]}, */
+/*   {"", "", 0.5, Pad, .scheme = 1}, */
+/*   {"Tab", "Ins", 1.0, Code, KEY_TAB, .shift_code = KEY_INSERT, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⇈", "⇈", 1.0, Code, KEY_PAGEUP, .scheme = 1}, */
+/*   {"⇊", "⇊", 1.0, Code, KEY_PAGEDOWN, .scheme = 1}, */
+/*   {"CpL", "CpL", 1.0, Mod, CapsLock, .scheme = 1}, */
+/*   {"🙂", "🙂", 1.0, Layout, 0, &layouts[Emoji]}, */
+/*   {"`", "~", 1.0, Code, KEY_GRAVE}, */
+/*   {"'", "\"", 1.0, Code, KEY_APOSTROPHE}, */
+/*   {"-", "_", 1.0, Code, KEY_MINUS}, */
+/*   {"=", "+", 1.0, Code, KEY_EQUAL}, */
+/*   {"[", "{", 1.0, Code, KEY_LEFTBRACE}, */
+/*   {"]", "}", 1.0, Code, KEY_RIGHTBRACE}, */
+/*   {"\\", "|", 1.0, Code, KEY_BACKSLASH}, */
+/*   {"/", ">", 1.0, Code, KEY_SLASH}, */
+/*   {"Del", "Del", 1.0, Code, KEY_DELETE, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"⇤", "⇤", 1.0, Code, KEY_HOME, .scheme = 1}, */
+/*   {"⇥", "⇥", 1.0, Code, KEY_END, .scheme = 1}, */
+/*   {"⇧", "⇫", 2.0, Mod, Shift, .scheme = 1}, */
+/*   {";", ":", 1.0, Code, KEY_SEMICOLON}, */
+/*   {"<", "«", 1.0, Code, KEY_COMMA, 0, AltGr}, */
+/*   {">", "»", 1.0, Code, KEY_DOT, 0, AltGr}, */
+/*   {"¡", "¿", 1.0, Code, KEY_MENU}, */
+/*   {",", "'", 1.0, Code, KEY_COMMA, &layouts[ComposeMath]}, */
+/*   {".", "?", 1.0, Code, KEY_DOT, &layouts[ComposePunctuation]}, */
+/*   {"/", ">", 1.0, Code, KEY_SLASH}, */
+/*   {"", "", 0.5, Pad, .scheme = 1}, */
+/*   {"⌫", "⌫", 1.5, Code, KEY_BACKSPACE, .scheme = 1}, */
+/*   {"", "", 0.0, EndRow}, */
+/*  */
+/*   {"Abc", "Abc", 1.0, BackLayer, .scheme = 1}, */
+/*   {"⌨͕", "⌨͔", 1.0, NextLayer, .scheme = 1}, */
+/*   {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1}, */
+/*   {"Sup", "Sup", 1.0, Mod, Super, .scheme = 1}, */
+/*   {"", "Tab", 5.0, Code, KEY_SPACE}, */
+/*   {"Alt", "Alt", 1.0, Mod, Alt, .scheme = 1}, */
+/*   {"AGr", "AGr", 1.0, Mod, AltGr, .scheme = 1}, */
+/*   {"Enter", "Enter", 2.0, Code, KEY_ENTER, .scheme = 1}, */
+/*  */
+/*   [> end of layout <] */
+/*   {"", "", 0.0, Last}, */
+/* }; */
 
 static struct key keys_compose_w[] = {
   {"ŵ", "Ŵ", 1.0, Copy, 0x0175, 0, 0x0174},
